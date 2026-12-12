@@ -1,0 +1,3086 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0f172a">
+    <title>madeinheartFIT PRO v4 — Офлайн-версия</title>
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --primary-dark: #3730a3;
+            --secondary: #06b6d4;
+            --bg-gradient: linear-gradient(135deg, #090d16 0%, #1e1b4b 100%);
+            --card-bg: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --border: #e2e8f0;
+            --accent: #10b981;
+            --warning: #f59e0b;
+            --danger: #f43f5e;
+            --font-display: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', Arial, sans-serif;
+            --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: var(--font-body); }
+        html, body { max-width: 100%; overflow-x: hidden; }
+        body { background: #f1f5f9; color: var(--text-main); line-height: 1.6; padding-bottom: 70px; }
+
+        header {
+            background: var(--bg-gradient);
+            color: white;
+            padding: 22px 14px 16px;
+            text-align: center;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+            border-bottom: 4px solid var(--secondary);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            max-width: 100%;
+        }
+        header h1 {
+            font-family: var(--font-display);
+            font-size: 1.95rem;
+            font-weight: 900;
+            margin-bottom: 4px;
+            background: linear-gradient(90deg, #38bdf8, #818cf8, #c084fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 0.8px;
+        }
+        header p { color: #cbd5e1; font-size: 0.86rem; max-width: 880px; margin: 0 auto 12px; }
+
+        .nav-tabs {
+            display: flex;
+            flex-direction: row;
+            flex-wrap: nowrap;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            padding: 4px 8px 6px;
+            max-width: 1340px;
+            margin: 0 auto;
+            scrollbar-width: thin;
+            scrollbar-color: rgba(255,255,255,0.3) transparent;
+        }
+        .nav-tabs::-webkit-scrollbar { height: 5px; }
+        .nav-tabs::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.3); border-radius: 10px; }
+
+        @media(max-width: 980px) {
+            .nav-tabs { justify-content: flex-start; }
+        }
+
+        .nav-btn {
+            background: rgba(255, 255, 255, 0.12);
+            color: #ffffff;
+            border: 1.5px solid rgba(255, 255, 255, 0.24);
+            padding: 9px 15px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 600;
+            white-space: nowrap;
+            flex-shrink: 0;
+            transition: all 0.2s ease;
+        }
+        .nav-btn.active {
+            background: #ffffff;
+            color: #0f172a;
+            border-color: #ffffff;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            transform: translateY(-1px);
+        }
+        .nav-btn:hover:not(.active) { background: rgba(255, 255, 255, 0.24); }
+
+        .container { max-width: 1320px; width: 100%; min-width: 0; margin: 22px auto; padding: 0 14px; }
+        .tab-content { display: none; min-width: 0; }
+        .tab-content.active { display: block; animation: fadeIn 0.25s ease-in-out; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 18px;
+            padding: 24px;
+            box-shadow: 0 8px 26px -4px rgba(0,0,0,0.07);
+            margin-bottom: 22px;
+            border: 1px solid #cbd5e1;
+            min-width: 0;
+            max-width: 100%;
+        }
+        h2 {
+            font-family: var(--font-display);
+            font-size: 1.38rem;
+            margin-bottom: 16px;
+            color: var(--text-main);
+            border-bottom: 3px solid #e0e7ff;
+            padding-bottom: 10px;
+            font-weight: 800;
+            overflow-wrap: break-word;
+        }
+        h3 { font-size: 1.1rem; margin: 20px 0 10px; color: var(--primary); font-weight: 700; }
+
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; min-width: 0; }
+        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; min-width: 0; }
+        .grid-2 > div, .grid-3 > div { min-width: 0; }
+        @media(max-width: 820px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+
+        .form-group { margin-bottom: 15px; min-width: 0; }
+        label { display: block; font-weight: 600; margin-bottom: 6px; font-size: 0.9rem; color: #1e293b; }
+        input, select {
+            width: 100%;
+            max-width: 100%;
+            padding: 12px 14px;
+            border: 2px solid #cbd5e1;
+            border-radius: 11px;
+            font-size: 0.95rem;
+            outline: none;
+            transition: all 0.2s;
+            background: #fff;
+            color: #0f172a;
+        }
+        input:focus, select:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.14); }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary) 0%, #6366f1 100%);
+            color: white;
+            border: none;
+            padding: 13px 18px;
+            width: 100%;
+            max-width: 100%;
+            border-radius: 12px;
+            font-size: 0.96rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-top: 8px;
+            box-shadow: 0 5px 15px rgba(79, 70, 229, 0.25);
+        }
+        .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 7px 20px rgba(79, 70, 229, 0.36); }
+
+        .btn-secondary {
+            background: #eef2ff;
+            color: var(--primary);
+            border: 1.5px solid #c7d2fe;
+            padding: 9px 14px;
+            border-radius: 10px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .btn-secondary:hover { background: #e0e7ff; }
+
+        .sync-badge {
+            display: inline-flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 6px;
+            background: #ecfdf5;
+            color: #065f46;
+            border: 1px solid #a7f3d0;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 14px;
+            max-width: 100%;
+        }
+
+        .results-box {
+            background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+            border: 1.5px solid #4ade80;
+            border-radius: 14px;
+            padding: 18px;
+            margin-top: 20px;
+            min-width: 0;
+            max-width: 100%;
+            overflow: hidden;
+        }
+        .results-box.blue-box {
+            background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+            border-color: #60a5fa;
+        }
+        .results-box h4 { color: #14532d; margin-bottom: 10px; font-size: 1.12rem; font-weight: 800; }
+        .results-box.blue-box h4 { color: #1e3a8a; }
+
+        .macro-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; text-align: center; margin-top: 12px; min-width: 0; }
+        @media(max-width: 680px) { .macro-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; } }
+        .macro-item { background: #ffffff; padding: 12px 8px; border-radius: 12px; border: 1px solid #cbd5e1; box-shadow: 0 2px 6px rgba(0,0,0,0.04); min-width: 0; overflow-wrap: break-word; }
+        .macro-val { font-weight: 800; color: #0f172a; font-size: 1.2rem; margin-top: 4px; }
+        .macro-sub { font-size: 0.76rem; color: #475569; margin-top: 3px; font-weight: 500; }
+
+        .visual-fat-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+            gap: 12px;
+            margin: 12px 0 20px;
+            min-width: 0;
+        }
+        .fat-visual-card {
+            border: 2px solid #cbd5e1;
+            border-radius: 14px;
+            padding: 13px;
+            text-align: center;
+            cursor: pointer;
+            background: #ffffff;
+            transition: all 0.2s;
+            min-width: 0;
+        }
+        .fat-visual-card:hover { border-color: var(--secondary); transform: translateY(-2px); }
+        .fat-visual-card.selected {
+            border-color: var(--primary);
+            background: #eef2ff;
+            box-shadow: 0 6px 14px rgba(79, 70, 229, 0.18);
+        }
+        .fat-pct-badge {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            font-weight: 700;
+            font-size: 0.82rem;
+            padding: 3px 10px;
+            border-radius: 20px;
+            margin: 6px 0 4px;
+        }
+        .fat-visual-desc { font-size: 0.79rem; color: #334155; line-height: 1.35; }
+
+        .scale-bar-wrap { margin: 16px 0 8px; min-width: 0; }
+        .scale-bar {
+            height: 14px;
+            border-radius: 10px;
+            background: linear-gradient(90deg, #38bdf8 0%, #10b981 35%, #f59e0b 70%, #f43f5e 100%);
+            position: relative;
+        }
+        .scale-marker {
+            width: 22px;
+            height: 22px;
+            background: #0f172a;
+            border: 3px solid #ffffff;
+            border-radius: 50%;
+            position: absolute;
+            top: -4px;
+            transform: translateX(-50%);
+            box-shadow: 0 2px 6px rgba(0,0,0,0.45);
+            transition: left 0.35s ease;
+        }
+        .scale-labels { display: flex; justify-content: space-between; gap: 6px; font-size: 0.72rem; color: #334155; margin-top: 6px; font-weight: 600; }
+
+        .table-wrap {
+            width: 100%;
+            max-width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            border-radius: 12px;
+            margin-top: 12px;
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+        }
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #ffffff;
+            table-layout: auto;
+        }
+        .data-table th, .data-table td {
+            padding: 10px 11px;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+            font-size: 0.86rem;
+            overflow-wrap: break-word;
+            word-wrap: break-word;
+        }
+        .data-table tr:last-child td { border-bottom: none; }
+        .data-table th { background: #1e293b; color: #ffffff; font-weight: 600; }
+        .data-table tr:nth-child(even) { background: #f8fafc; }
+
+        @media(max-width: 680px) {
+            .card { padding: 16px 14px; border-radius: 14px; }
+            .results-box { padding: 14px 12px; border-radius: 12px; }
+            h2 { font-size: 1.18rem; }
+            .data-table th, .data-table td { padding: 8px 7px; font-size: 0.78rem; line-height: 1.35; }
+        }
+
+        .search-box { margin-bottom: 16px; }
+        .search-box input {
+            width: 100%;
+            padding: 14px 18px;
+            border-radius: 12px;
+            border: 2px solid #cbd5e1;
+            font-size: 0.98rem;
+            background: #fff url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="%23475569" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>') no-repeat 97% center;
+        }
+        .muscle-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+        .muscle-btn {
+            background: #e2e8f0;
+            border: none;
+            padding: 9px 15px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 0.86rem;
+            font-weight: 600;
+            transition: 0.2s;
+            color: #1e293b;
+        }
+        .muscle-btn.active { background: var(--primary); color: white; box-shadow: 0 4px 10px rgba(79, 70, 229, 0.28); }
+        .exercises-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 18px; min-width: 0; }
+        .exercise-card {
+            background: #ffffff;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 16px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: all 0.2s;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+            min-width: 0;
+            cursor: pointer;
+        }
+        .exercise-card:hover { transform: translateY(-3px); box-shadow: 0 10px 22px rgba(79, 70, 229, 0.16); border-color: var(--primary); }
+        .exercise-img-wrap {
+            width: 100%;
+            height: 196px;
+            background: linear-gradient(180deg, #f8fafc 0%, #eef2ff 100%);
+            border-bottom: 1.5px solid #e2e8f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8px;
+            position: relative;
+        }
+        .step-badge-hint {
+            position: absolute;
+            bottom: 8px;
+            right: 8px;
+            background: rgba(15, 23, 42, 0.86);
+            color: #ffffff;
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 3px 9px;
+            border-radius: 999px;
+        }
+        .exercise-content { padding: 16px; flex-grow: 1; display: flex; flex-direction: column; justify-content: space-between; }
+        .exercise-content h4 { font-size: 1.04rem; color: var(--text-main); margin-bottom: 6px; font-weight: 700; }
+        .exercise-tag { display: inline-block; font-size: 0.74rem; font-weight: 700; color: var(--primary); background: #eef2ff; padding: 2px 8px; border-radius: 6px; margin-bottom: 8px; }
+        .exercise-content p { font-size: 0.85rem; color: #334155; margin-bottom: 12px; }
+        .exercise-meta { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; background: #f1f5f9; padding: 8px 11px; border-radius: 9px; font-size: 0.8rem; font-weight: 600; color: #1e293b; }
+
+        /* === МОДАЛЬНОЕ ОКНО ПОЭТАПНОЙ ТЕХНИКИ === */
+        .ex-modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(9, 13, 22, 0.72);
+            backdrop-filter: blur(4px);
+            z-index: 999;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 14px;
+            overflow-y: auto;
+        }
+        .ex-modal-backdrop.open { display: flex; animation: fadeIn 0.2s ease; }
+        .ex-modal-card {
+            background: #ffffff;
+            border-radius: 20px;
+            max-width: 860px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 22px;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.45);
+            border: 1.5px solid #cbd5e1;
+        }
+        .ex-modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 12px;
+            margin-bottom: 16px;
+        }
+        .ex-modal-close {
+            background: #f1f5f9;
+            border: none;
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: #0f172a;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+        .ex-modal-close:hover { background: #fee2e2; color: #b91c1c; }
+        .ex-steps-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+            margin-bottom: 16px;
+        }
+        @media(max-width: 760px) { .ex-steps-grid { grid-template-columns: 1fr; } }
+        .ex-step-box {
+            background: #f8fafc;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 14px;
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .ex-step-num {
+            display: inline-block;
+            background: var(--primary);
+            color: #ffffff;
+            font-size: 0.76rem;
+            font-weight: 800;
+            padding: 3px 9px;
+            border-radius: 999px;
+            align-self: flex-start;
+        }
+        .ex-step-svg {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 138px;
+        }
+        .ex-step-title { font-weight: 800; font-size: 0.92rem; color: #0f172a; }
+        .ex-step-text { font-size: 0.82rem; color: #334155; line-height: 1.45; }
+
+        .workout-day-card {
+            background: #ffffff;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 14px;
+            padding: 14px;
+            margin-bottom: 14px;
+            min-width: 0;
+        }
+        .workout-day-card h5 { font-size: 1.02rem; color: var(--primary); margin-bottom: 8px; font-weight: 800; }
+
+        .chart-container {
+            background: #ffffff;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 14px;
+            padding: 16px;
+            margin-top: 18px;
+            overflow-x: auto;
+            min-width: 0;
+        }
+        .tracker-toolbar {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 14px;
+        }
+        .log-list { margin-top: 14px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+        .log-item {
+            background: #ffffff;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 12px;
+            padding: 12px 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.88rem;
+            min-width: 0;
+        }
+        .log-item > div { min-width: 0; overflow-wrap: break-word; }
+        .btn-del { background: #fee2e2; color: #b91c1c; border: none; padding: 6px 11px; border-radius: 8px; cursor: pointer; font-weight: 700; flex-shrink: 0; }
+        .btn-del:hover { background: #fecaca; }
+
+        /* === СПОРТПИТ В РАЗДЕЛЕ ПИТАНИЯ === */
+        .mih-nutr-wrap { display: flex; flex-direction: column; gap: 14px; color: #0f172a; margin-top: 22px; }
+        .mih-nutr-card { background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 14px; padding: 16px; }
+        .mih-nutr-title { font-size: 1.08rem; font-weight: 800; margin: 0 0 10px 0; color: #0f172a; }
+        .mih-nutr-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 10px; }
+        .mih-nutr-field { display: flex; flex-direction: column; gap: 4px; }
+        .mih-nutr-field label { font-size: 0.78rem; font-weight: 600; color: #475569; margin-bottom: 0; }
+        .mih-nutr-field input, .mih-nutr-field select { padding: 9px 10px; border: 1.5px solid #cbd5e1; border-radius: 10px; font-size: 0.9rem; background: #f8fafc; color: #0f172a; }
+        .mih-nutr-btn { margin-top: 12px; width: 100%; padding: 11px; border: none; border-radius: 10px; background: #0f172a; color: #ffffff; font-weight: 700; font-size: 0.92rem; cursor: pointer; transition: 0.2s; }
+        .mih-nutr-btn:hover { background: #1e293b; }
+        .mih-macro-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 12px; }
+        @media(max-width: 680px) { .mih-macro-strip { grid-template-columns: repeat(2, 1fr); } }
+        .mih-macro-box { background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 10px; padding: 9px 6px; text-align: center; }
+        .mih-macro-box b { display: block; font-size: 1rem; color: #0f172a; }
+        .mih-macro-box span { font-size: 0.72rem; color: #64748b; }
+        .mih-supp-list { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
+        .mih-supp-item { background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 12px; padding: 12px 14px; }
+        .mih-supp-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 6px; }
+        .mih-supp-name { font-weight: 700; font-size: 0.95rem; color: #0f172a; }
+        .mih-supp-dose { background: #0f172a; color: #ffffff; font-size: 0.8rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
+        .mih-supp-desc { font-size: 0.84rem; color: #334155; line-height: 1.4; margin: 0 0 6px 0; }
+        .mih-supp-timing { font-size: 0.78rem; color: #0369a1; font-weight: 600; }
+        .mih-note { font-size: 0.78rem; color: #64748b; margin-top: 10px; line-height: 1.35; }
+
+        /* === ЧИСТЫЙ ДНЕВНИК ПИТАНИЯ В СТИЛЕ FATSECRET === */
+        .fs-top-banner {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #ffffff;
+            border-radius: 16px;
+            padding: 18px;
+            margin-bottom: 18px;
+            border: 1px solid #334155;
+        }
+        .fs-kcal-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            text-align: center;
+            margin-bottom: 14px;
+        }
+        .fs-kcal-stat {
+            background: rgba(255,255,255,0.07);
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 12px;
+            padding: 10px 8px;
+        }
+        .fs-kcal-stat b { display: block; font-size: 1.25rem; color: #38bdf8; }
+        .fs-kcal-stat.rem b { color: #34d399; }
+        .fs-kcal-stat span { font-size: 0.74rem; color: #cbd5e1; }
+
+        .fs-progress-track {
+            width: 100%;
+            height: 10px;
+            background: rgba(255,255,255,0.14);
+            border-radius: 999px;
+            overflow: hidden;
+            margin-bottom: 14px;
+        }
+        .fs-progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #10b981, #06b6d4);
+            border-radius: 999px;
+            transition: width 0.3s ease;
+        }
+
+        .fs-macros-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+        @media(max-width: 640px) {
+            .fs-macros-3 { grid-template-columns: 1fr; }
+        }
+        .fs-macro-pill {
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 12px;
+            padding: 10px 12px;
+        }
+        .fs-macro-pill-top {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.82rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+        .fs-mini-bar {
+            height: 6px;
+            background: rgba(255,255,255,0.14);
+            border-radius: 999px;
+            overflow: hidden;
+        }
+        .fs-mini-fill { height: 100%; border-radius: 999px; transition: width 0.3s ease; }
+
+        .fs-lookup-panel {
+            background: #f8fafc;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 15px;
+            padding: 16px;
+            margin-bottom: 18px;
+        }
+        .fs-ai-bar {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+        }
+        .fs-ai-bar input { flex: 1 1 240px; }
+        .fs-ai-bar button { flex: 0 0 auto; width: auto; margin-top: 0; }
+        @media(max-width: 640px) { .fs-ai-bar button { width: 100%; } }
+
+        .fs-ai-badge {
+            background: #eef2ff;
+            border: 1.5px solid #a5b4fc;
+            color: #1e1b4b;
+            border-radius: 11px;
+            padding: 10px 12px;
+            font-size: 0.84rem;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .fs-catalog-list {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            max-height: 220px;
+            overflow-y: auto;
+            margin-top: 10px;
+        }
+        .fs-food-item {
+            background: #ffffff;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 9px 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            transition: 0.15s;
+        }
+        .fs-food-item:hover, .fs-food-item.selected {
+            border-color: var(--primary);
+            background: #eef2ff;
+        }
+
+        .fs-meal-card {
+            background: #ffffff;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 15px;
+            padding: 15px;
+            margin-bottom: 14px;
+        }
+        .fs-meal-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            padding-bottom: 10px;
+            border-bottom: 1.5px solid #f1f5f9;
+            margin-bottom: 10px;
+        }
+        .fs-meal-title { font-size: 1.02rem; font-weight: 800; color: #0f172a; }
+        .fs-meal-kcal { font-size: 0.92rem; font-weight: 800; color: var(--primary); }
+
+        .fs-log-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            padding: 9px 11px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            margin-bottom: 7px;
+            font-size: 0.85rem;
+        }
+        .fs-log-row:last-child { margin-bottom: 0; }
+        .fs-log-sub { font-size: 0.76rem; color: #475569; margin-top: 2px; }
+    </style>
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="icon-192.png">
+    <script>
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+          const swCode = `
+            self.addEventListener("install", (event) => {
+              self.skipWaiting();
+            });
+            self.addEventListener("activate", (event) => {
+              event.waitUntil(self.clients.claim());
+            });
+            self.addEventListener("fetch", (event) => {
+              event.respondWith(fetch(event.request));
+            });
+          `;
+          const swBlob = new Blob([swCode], { type: "application/javascript" });
+          const swUrl = URL.createObjectURL(swBlob);
+          navigator.serviceWorker.register(swUrl, { scope: "./" }).catch(() => {});
+        });
+      }
+    </script>
+</head>
+<body>
+
+<header>
+    <h1>madeinheartFIT PRO</h1>
+    <p>MIH- лучший спортивный помощник для любых целей. Создан: tg: <a href="https://t.me/KamuraDJ" target="_blank" rel="noopener noreferrer" style="color:#38bdf8; font-weight:700; text-decoration:none;">@KamuraDJ</a> (поддержка + создатель/ отправить пожелания к обновлениям)</p>
+    <div class="nav-tabs" role="tablist">
+        <button class="nav-btn active" id="btn-body" onclick="switchTab('body')">📏 ИМТ и % Жира</button>
+        <button class="nav-btn" id="btn-nutrition" onclick="switchTab('nutrition')">🍎 Питание и КБЖУ</button>
+        <button class="nav-btn" id="btn-diary" onclick="switchTab('diary')">🥗 Дневник питания</button>
+        <button class="nav-btn" id="btn-exercises" onclick="switchTab('exercises')">📚 Упражнения (120)</button>
+        <button class="nav-btn" id="btn-workouts" onclick="switchTab('workouts')">🏋️ Программы Сплитов</button>
+        <button class="nav-btn" id="btn-strength" onclick="switchTab('strength')">💪 Сила (1ПМ)</button>
+        <button class="nav-btn" id="btn-tracker" onclick="switchTab('tracker')">📈 Дневник Замеров</button>
+    </div>
+</header>
+
+<div class="container">
+
+    <!-- ОТДЕЛ 1: ИМТ И ПРОЦЕНТ ЖИРА -->
+    <div id="tab-body" class="tab-content active">
+        <div class="card">
+            <h2>📏 Подробный анализ тела: ИМТ, % жира, сухая масса и FFMI</h2>
+            <div class="sync-badge">⚡ Полностью автономная версия (работает без интернета) • Данные синхронизированы</div>
+
+            <div class="grid-3">
+                <div class="form-group">
+                    <label>Пол:</label>
+                    <select id="bf-gender" onchange="syncProfile('gender', this.value)">
+                        <option value="male" selected>Мужской</option>
+                        <option value="female">Женский</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Рост (см):</label>
+                    <input type="number" id="bf-height" value="191" min="120" max="230" oninput="syncProfile('height', this.value)">
+                </div>
+                <div class="form-group">
+                    <label>Вес (кг):</label>
+                    <input type="number" id="bf-weight" value="100" min="35" max="250" step="0.5" oninput="syncProfile('weight', this.value)">
+                </div>
+            </div>
+
+            <h3>1. Замеры окружностей тела (см)</h3>
+            <div class="grid-3">
+                <div class="form-group">
+                    <label>Обхват шеи (см, ниже кадыка):</label>
+                    <input type="number" id="bf-neck" value="41" min="25" max="65" step="0.5" oninput="saveProfileState(); calculateBodyComposition();">
+                </div>
+                <div class="form-group">
+                    <label>Обхват талии (см, на уровне пупка):</label>
+                    <input type="number" id="bf-waist" value="84" min="50" max="180" step="0.5" oninput="syncProfile('waist', this.value)">
+                </div>
+                <div class="form-group" id="hip-group" style="display:none;">
+                    <label>Обхват бёдер (см, для женщин):</label>
+                    <input type="number" id="bf-hip" value="98" min="60" max="180" step="0.5" oninput="saveProfileState(); calculateBodyComposition();">
+                </div>
+                <div class="form-group">
+                    <label>Обхват запястья (см, тип костяка):</label>
+                    <input type="number" id="bf-wrist" value="18.5" min="12" max="26" step="0.5" oninput="saveProfileState(); calculateBodyComposition();">
+                </div>
+            </div>
+
+            <h3>2. Визуальная оценка по внешним признакам (нажмите на подходящую карточку)</h3>
+            <div class="visual-fat-grid" id="visual-fat-grid"></div>
+
+            <button class="btn-primary" onclick="calculateBodyComposition()">Пересчитать состав тела, ИМТ и целевой вес</button>
+
+            <div id="bf-results" style="display:none;">
+                <div class="results-box blue-box">
+                    <h4>📊 Детальный антропометрический отчёт:</h4>
+                    <div class="macro-grid">
+                        <div class="macro-item">
+                            <div>Итоговый % жира</div>
+                            <div id="res-bf-final" class="macro-val" style="color:#4f46e5;"></div>
+                            <div id="res-bf-methods" class="macro-sub"></div>
+                        </div>
+                        <div class="macro-item">
+                            <div>Индекс массы тела (ИМТ)</div>
+                            <div id="res-bmi" class="macro-val"></div>
+                            <div id="res-bmi-cat" class="macro-sub"></div>
+                        </div>
+                        <div class="macro-item">
+                            <div>Сухая масса (LBM)</div>
+                            <div id="res-lbm" class="macro-val" style="color:#059669;"></div>
+                            <div id="res-fat-kg" class="macro-sub"></div>
+                        </div>
+                        <div class="macro-item">
+                            <div>Индекс мышечности FFMI</div>
+                            <div id="res-ffmi" class="macro-val" style="color:#0284c7;"></div>
+                            <div id="res-somatotype" class="macro-sub"></div>
+                        </div>
+                    </div>
+
+                    <div class="scale-bar-wrap">
+                        <label style="font-size:0.84rem; margin-bottom:4px;">Шкала уровня подкожного жира:</label>
+                        <div class="scale-bar">
+                            <div class="scale-marker" id="fat-marker" style="left: 25%;"></div>
+                        </div>
+                        <div class="scale-labels">
+                            <span>6-9% (Рельеф)</span>
+                            <span>10-14% (Атлет)</span>
+                            <span>15-19% (Норма)</span>
+                            <span>20-25%+ (Избыток)</span>
+                        </div>
+                    </div>
+
+                    <div id="res-body-advice" style="margin-top:12px; font-size:0.92rem; color:#1e293b; background:#fff; padding:14px; border-radius:10px; border:1px solid #bfdbfe;"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ОТДЕЛ 2: ПРАВИЛЬНОЕ ПИТАНИЕ, РАСЧЁТ КБЖУ И СПОРТИВНЫЕ ДОБАВКИ -->
+    <div id="tab-nutrition" class="tab-content">
+        <div class="card">
+            <h2>🍎 Правильное питание: расчёт КБЖУ, структура рациона и спортпит</h2>
+            <p style="color: var(--text-muted); margin-bottom: 18px;">Расчёт суточной нормы калорийности и БЖУ по формуле Миффлина-Сан Жеора с учётом сухой массы (LBM), распределение по приёмам пищи и дозировки добавок.</p>
+
+            <div class="grid-2">
+                <div>
+                    <div class="form-group">
+                        <label>Пол:</label>
+                        <select id="gender" onchange="syncProfile('gender', this.value)">
+                            <option value="male" selected>Мужской</option>
+                            <option value="female">Женский</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Возраст (лет):</label>
+                        <input type="number" id="age" value="17" min="12" max="80" oninput="saveProfileState(); calculateNutrition();">
+                    </div>
+                    <div class="form-group">
+                        <label>Рост (см):</label>
+                        <input type="number" id="height" value="191" min="120" max="230" oninput="syncProfile('height', this.value)">
+                    </div>
+                    <div class="form-group">
+                        <label>Текущий вес (кг):</label>
+                        <input type="number" id="weight" value="100" min="35" max="250" step="0.5" oninput="syncProfile('weight', this.value)">
+                    </div>
+                </div>
+                <div>
+                    <div class="form-group">
+                        <label>Целевой вес (кг):</label>
+                        <input type="number" id="target-weight-input" value="92" min="35" max="250" step="0.5" oninput="saveProfileState(); calculateNutrition();">
+                    </div>
+                    <div class="form-group">
+                        <label>Коэффициент активности:</label>
+                        <select id="activity" onchange="saveProfileState(); calculateNutrition();">
+                            <option value="1.2">1.2 — Минимальная (без тренировок)</option>
+                            <option value="1.375">1.375 — Лёгкая (1–3 тренировки в неделю)</option>
+                            <option value="1.55" selected>1.55 — Умеренная (3–5 тренировок + шаги)</option>
+                            <option value="1.725">1.725 — Высокая (6–7 интенсивных тренировок)</option>
+                            <option value="1.9">1.9 — Экстремальная (спорт + физический труд)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Цель цикла:</label>
+                        <select id="goal" onchange="saveProfileState(); calculateNutrition();">
+                            <option value="cut_soft">Мягкая сушка (-15% ккал — максимум мышц)</option>
+                            <option value="cut" selected>Интенсивная сушка (-20% ккал — рельеф)</option>
+                            <option value="maintain">Поддержание / Рекомпозиция (0%)</option>
+                            <option value="mass">Чистый набор массы (+15% ккал)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Количество приёмов пищи в день:</label>
+                        <select id="meals-count" onchange="saveProfileState(); calculateNutrition();">
+                            <option value="3">3 приёма пищи</option>
+                            <option value="4" selected>4 приёма пищи</option>
+                            <option value="5">5 приёмов пищи</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <button class="btn-primary" onclick="calculateNutrition()">Рассчитать норму КБЖУ, рацион и прогноз</button>
+
+            <div id="nutrition-results" style="display:none;">
+                <div class="results-box">
+                    <h4>📋 Суточная норма КБЖУ и принципы рациона:</h4>
+                    <p id="res-calories" style="font-weight: 800; font-size: 1.12rem; color: #14532d; margin-bottom: 6px;"></p>
+                    <p id="res-timeline" style="font-weight: 600; font-size: 0.94rem; color: #15803d; margin-bottom: 12px;"></p>
+                    <div class="macro-grid">
+                        <div class="macro-item"><div>Белки (сутки)</div><div id="res-protein" class="macro-val"></div><div id="res-protein-meal" class="macro-sub"></div></div>
+                        <div class="macro-item"><div>Жиры (сутки)</div><div id="res-fats" class="macro-val"></div><div id="res-fats-meal" class="macro-sub"></div></div>
+                        <div class="macro-item"><div>Углеводы (сутки)</div><div id="res-carbs" class="macro-val"></div><div id="res-carbs-meal" class="macro-sub"></div></div>
+                        <div class="macro-item"><div>Вода + Добавки</div><div id="res-water" class="macro-val"></div><div id="res-water-sub" class="macro-sub"></div></div>
+                    </div>
+
+                    <div id="res-food-guide" style="margin-top:16px; background:#fff; padding:14px; border-radius:12px; border:1px solid #86efac; font-size:0.9rem;"></div>
+                </div>
+            </div>
+
+            <div class="mih-nutr-wrap">
+                <div class="mih-nutr-card">
+                    <h3 class="mih-nutr-title">💊 Расчёт спортивных добавок под цель и вес</h3>
+                    <div class="mih-nutr-grid">
+                        <div class="mih-nutr-field">
+                            <label for="mih-weight">Вес тела (кг)</label>
+                            <input id="mih-weight" type="number" min="40" max="180" step="0.5" value="100" oninput="calculateMIHNutrition()">
+                        </div>
+                        <div class="mih-nutr-field">
+                            <label for="mih-goal">Текущая цель</label>
+                            <select id="mih-goal" onchange="calculateMIHNutrition()">
+                                <option value="cut">Сушка / рельеф</option>
+                                <option value="maintain" selected>Поддержание / рекомпозиция</option>
+                                <option value="bulk">Набор мышечной массы</option>
+                            </select>
+                        </div>
+                        <div class="mih-nutr-field">
+                            <label for="mih-activity">Тренировок в неделю</label>
+                            <select id="mih-activity" onchange="calculateMIHNutrition()">
+                                <option value="3">3 тренировки</option>
+                                <option value="4" selected>4–5 тренировок</option>
+                                <option value="6">6+ (высокий объём)</option>
+                            </select>
+                        </div>
+                        <div class="mih-nutr-field">
+                            <label for="mih-creatine-mode">Режим креатина</label>
+                            <select id="mih-creatine-mode" onchange="calculateMIHNutrition()">
+                                <option value="steady" selected>Ровный приём (без загрузки)</option>
+                                <option value="load">Фаза загрузки (первые 5–7 дней)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button type="button" class="mih-nutr-btn" onclick="calculateMIHNutrition()">
+                        Пересчитать ориентиры и дозы добавок
+                    </button>
+
+                    <div class="mih-macro-strip" id="mih-macro-output"></div>
+                </div>
+
+                <div class="mih-nutr-card">
+                    <h3 class="mih-nutr-title">Индивидуальные дозировки спортпита</h3>
+                    <div class="mih-supp-list" id="mih-supp-output"></div>
+                    <p class="mih-note">
+                        * Справочный расчёт для здоровых атлетов. Добавки дополняют базовый рацион, а не заменяют полноценную пищу.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ОТДЕЛ 3: СУГУБО ДНЕВНИК ПИТАНИЯ В СТИЛЕ FATSECRET -->
+    <div id="tab-diary" class="tab-content">
+        <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+                <div>
+                    <h2 style="margin-bottom:4px; border-bottom:none; padding-bottom:0;">🥗 Дневник питания</h2>
+                    <p style="color:var(--text-muted); font-size:0.86rem;">Учёт калорий и БЖУ по приёмам пищи в стиле FatSecret + ИИ-поиск продукта</p>
+                </div>
+                <button type="button" class="btn-del" onclick="clearFoodDiary()">Очистить день</button>
+            </div>
+
+            <!-- СВОДКА ЦЕЛЬ / СЪЕДЕНО / ОСТАЛОСЬ -->
+            <div class="fs-top-banner">
+                <div class="fs-kcal-row">
+                    <div class="fs-kcal-stat">
+                        <b id="fs-goal-kcal">2400</b>
+                        <span>Цель (ккал)</span>
+                    </div>
+                    <div class="fs-kcal-stat">
+                        <b id="fs-eaten-kcal" style="color:#fbbf24;">0</b>
+                        <span>Съедено (ккал)</span>
+                    </div>
+                    <div class="fs-kcal-stat rem">
+                        <b id="fs-rem-kcal">2400</b>
+                        <span id="fs-rem-label">Осталось (ккал)</span>
+                    </div>
+                </div>
+
+                <div class="fs-progress-track">
+                    <div class="fs-progress-fill" id="fs-kcal-bar" style="width:0%;"></div>
+                </div>
+
+                <div class="fs-macros-3" id="fs-macros-summary"></div>
+            </div>
+
+            <!-- ПОИСК ПРОДУКТА ЧЕРЕЗ ИИ И БАЗУ -->
+            <div class="fs-lookup-panel">
+                <div class="fs-ai-bar">
+                    <input id="fs-ai-query" type="text" placeholder="ИИ-поиск продукта: например «куриная грудка 200 г», «рис отварной 150 г», «яйца 3 шт»..." onkeydown="if(event.key==='Enter'){runAIFoodLookup();}">
+                    <button type="button" class="btn-primary" onclick="runAIFoodLookup()">🤖 Найти через ИИ</button>
+                </div>
+
+                <div id="fs-ai-badge" class="fs-ai-badge" style="display:none;"></div>
+
+                <div class="mih-nutr-grid">
+                    <div class="mih-nutr-field">
+                        <label for="fs-food-search">Поиск в базе (на 100 г)</label>
+                        <input id="fs-food-search" type="text" placeholder="Название продукта..." oninput="renderFoodCatalog()">
+                    </div>
+                    <div class="mih-nutr-field">
+                        <label for="fs-meal-select">Приём пищи</label>
+                        <select id="fs-meal-select">
+                            <option value="breakfast">Завтрак</option>
+                            <option value="lunch" selected>Обед</option>
+                            <option value="dinner">Ужин</option>
+                            <option value="snack">Перекус</option>
+                        </select>
+                    </div>
+                    <div class="mih-nutr-field">
+                        <label for="fs-grams-input">Вес / объём (г)</label>
+                        <input id="fs-grams-input" type="number" min="1" max="3000" step="5" value="150" oninput="updateSelectedFoodPreview()">
+                    </div>
+                </div>
+
+                <div id="fs-food-catalog" class="fs-catalog-list"></div>
+
+                <div style="margin-top:12px; background:#ffffff; border:1.5px solid #cbd5e1; border-radius:12px; padding:12px;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; font-size:0.88rem; font-weight:700;">
+                        <span id="fs-sel-name">Куриная грудка (отварная/запечённая) — 150 г</span>
+                        <span id="fs-sel-macros-line" style="color:#4f46e5;">248 ккал • Б 46.5 г • Ж 5.4 г • У 0.0 г</span>
+                    </div>
+                    <button type="button" class="mih-nutr-btn" onclick="addSelectedFoodToDiary()">➕ Записать в приём пищи</button>
+                </div>
+
+                <details style="margin-top:12px;">
+                    <summary style="cursor:pointer; font-size:0.85rem; font-weight:700; color:#475569;">+ Ввести свой продукт вручную (свои КБЖУ)</summary>
+                    <div class="mih-nutr-grid" style="margin-top:10px;">
+                        <div class="mih-nutr-field">
+                            <label for="fs-custom-name">Продукт</label>
+                            <input id="fs-custom-name" type="text" placeholder="Название">
+                        </div>
+                        <div class="mih-nutr-field">
+                            <label for="fs-custom-kcal">Ккал</label>
+                            <input id="fs-custom-kcal" type="number" min="0" max="5000" step="1" placeholder="0">
+                        </div>
+                        <div class="mih-nutr-field">
+                            <label for="fs-custom-p">Белки (г)</label>
+                            <input id="fs-custom-p" type="number" min="0" max="300" step="0.5" placeholder="0">
+                        </div>
+                        <div class="mih-nutr-field">
+                            <label for="fs-custom-f">Жиры (г)</label>
+                            <input id="fs-custom-f" type="number" min="0" max="300" step="0.5" placeholder="0">
+                        </div>
+                        <div class="mih-nutr-field">
+                            <label for="fs-custom-c">Углеводы (г)</label>
+                            <input id="fs-custom-c" type="number" min="0" max="500" step="0.5" placeholder="0">
+                        </div>
+                    </div>
+                    <button type="button" class="btn-secondary" style="margin-top:10px; width:100%;" onclick="addCustomFoodToDiary()">Добавить свой продукт</button>
+                </details>
+            </div>
+
+            <!-- БЛОКИ ПРИЁМОВ ПИЩИ В СТИЛЕ FATSECRET -->
+            <div id="fs-meals-container"></div>
+        </div>
+    </div>
+
+    <!-- ОТДЕЛ 4: ЭНЦИКЛОПЕДИЯ 120 УПРАЖНЕНИЙ -->
+    <div id="tab-exercises" class="tab-content">
+        <div class="card">
+            <h2>📚 Энциклопедия упражнений (120 элементов с поэтапными схемами)</h2>
+            <p style="color: var(--text-muted); margin-bottom: 16px;">Уникальные схемы для каждого упражнения. <b>Нажмите на карточку любого упражнения</b>, чтобы открыть поэтапную технику с картинками шагов.</p>
+            
+            <div class="search-box">
+                <input type="text" id="exercise-search" placeholder="Поиск по названию, мышце или инвентарю (например: жим, тяга, брусья, гантели)..." oninput="filterExercises()">
+            </div>
+
+            <div class="muscle-tabs">
+                <button class="muscle-btn active" data-cat="all" onclick="filterMuscleGroup('all', this)">Все (120)</button>
+                <button class="muscle-btn" data-cat="chest" onclick="filterMuscleGroup('chest', this)">Грудь (20)</button>
+                <button class="muscle-btn" data-cat="back" onclick="filterMuscleGroup('back', this)">Спина (20)</button>
+                <button class="muscle-btn" data-cat="legs" onclick="filterMuscleGroup('legs', this)">Ноги и ягодицы (20)</button>
+                <button class="muscle-btn" data-cat="shoulders" onclick="filterMuscleGroup('shoulders', this)">Плечи (20)</button>
+                <button class="muscle-btn" data-cat="arms" onclick="filterMuscleGroup('arms', this)">Руки (20)</button>
+                <button class="muscle-btn" data-cat="core" onclick="filterMuscleGroup('core', this)">Кор и пресс (20)</button>
+            </div>
+
+            <div id="exercises-grid" class="exercises-grid"></div>
+        </div>
+    </div>
+
+    <!-- МОДАЛЬНОЕ ОКНО ПОЭТАПНОГО ВЫПОЛНЕНИЯ УПРАЖНЕНИЯ -->
+    <div id="ex-step-modal" class="ex-modal-backdrop" onclick="if(event.target===this) closeExerciseModal()">
+        <div class="ex-modal-card" role="dialog" aria-modal="true" aria-labelledby="ex-modal-title">
+            <div class="ex-modal-header">
+                <div>
+                    <span id="ex-modal-tag" class="exercise-tag"></span>
+                    <h3 id="ex-modal-title" style="margin:4px 0 0; font-size:1.22rem; color:#0f172a;"></h3>
+                </div>
+                <button type="button" class="ex-modal-close" onclick="closeExerciseModal()" aria-label="Закрыть">✕</button>
+            </div>
+            <div id="ex-modal-steps" class="ex-steps-grid"></div>
+            <div id="ex-modal-summary" style="background:#eef2ff; border:1px solid #c7d2fe; border-radius:12px; padding:12px 14px; font-size:0.86rem; color:#1e1b4b;"></div>
+        </div>
+    </div>
+
+    <!-- ОТДЕЛ 5: КОНСТРУКТОР ПРОГРАММ ТРЕНИРОВОК -->
+    <div id="tab-workouts" class="tab-content">
+        <div class="card">
+            <h2>🏋️ Конструктор тренировочных сплитов и прогрессии нагрузок</h2>
+            <p style="color: var(--text-muted); margin-bottom: 18px;">Выберите количество тренировочных дней (3, 4 или 5), место занятий и приоритет — система соберёт план под ваши условия.</p>
+
+            <div class="grid-3">
+                <div class="form-group">
+                    <label>Количество тренировок в неделю:</label>
+                    <select id="train-days" onchange="generateProgram()">
+                        <option value="3">3 дня в неделю</option>
+                        <option value="4" selected>4 дня в неделю</option>
+                        <option value="5">5 дней в неделю</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Место тренировок:</label>
+                    <select id="train-place" onchange="generateProgram()">
+                        <option value="gym" selected>Тренажёрный зал (Штанги, гантели, тренажёры)</option>
+                        <option value="street">Уличная площадка (Турники, брусья, воркаут)</option>
+                        <option value="home">Домашние тренировки (Свой вес + гантели)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Приоритет программы:</label>
+                    <select id="train-focus" onchange="generateProgram()">
+                        <option value="strength_bench" selected>Силовой жим (2 раза/нед.) + спина и ноги</option>
+                        <option value="balanced">Равномерный набор мышечной массы</option>
+                        <option value="athletic">Атлетизм, взрывная сила и выносливость</option>
+                    </select>
+                </div>
+            </div>
+            <button class="btn-primary" onclick="generateProgram()">Сформировать подробную программу тренировок</button>
+            <div id="program-output" style="margin-top: 22px; min-width: 0;"></div>
+        </div>
+    </div>
+
+    <!-- ОТДЕЛ 6: СИЛА (1ПМ) И СЕТКА РАБОЧИХ ВЕСОВ -->
+    <div id="tab-strength" class="tab-content">
+        <div class="card">
+            <h2>💪 Калькулятор разового максимума (1ПМ), разминки и рабочих процентов</h2>
+            <p style="color: var(--text-muted); margin-bottom: 18px;">Расчёт предельного максимума по усреднённой формуле Бржицкого и Эпли, силовой уровень и точные веса для разминочных и рабочих подходов.</p>
+
+            <div class="grid-2">
+                <div class="form-group">
+                    <label>Собственный вес (кг):</label>
+                    <input type="number" id="calc-body-weight" value="100" step="0.5" oninput="syncProfile('weight', this.value)">
+                </div>
+                <div class="form-group">
+                    <label>Базовое упражнение:</label>
+                    <select id="calc-exercise" onchange="checkStrength()">
+                        <option value="bench" selected>Жим штанги лёжа</option>
+                        <option value="deadlift">Становая тяга</option>
+                        <option value="squat">Приседания со штангой / Жим ногами</option>
+                        <option value="ohp">Армейский жим стоя</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Рабочий вес на штанге (кг):</label>
+                    <input type="number" id="calc-lift-weight" value="102.5" step="2.5" oninput="checkStrength()">
+                </div>
+                <div class="form-group">
+                    <label>Выполнено чистых повторений:</label>
+                    <input type="number" id="calc-reps" value="5" min="1" max="30" oninput="checkStrength()">
+                </div>
+            </div>
+            <button class="btn-primary" onclick="checkStrength()">Рассчитать 1ПМ, разминку и таблицу рабочих весов</button>
+
+            <div id="strength-result" style="display:none;" class="results-box">
+                <h4>🏆 Результаты силового анализа:</h4>
+                <div class="macro-grid" style="margin-bottom:14px;">
+                    <div class="macro-item"><div>Расчётный 1ПМ</div><div id="res-onerm" class="macro-val" style="color:#4f46e5;"></div><div id="res-formula-sub" class="macro-sub">Бржицкий + Эпли</div></div>
+                    <div class="macro-item"><div>Коэффициент силы</div><div id="res-ratio" class="macro-val"></div><div id="res-ratio-sub" class="macro-sub">К весу тела</div></div>
+                    <div class="macro-item"><div>Уровень атлета</div><div id="res-level" class="macro-val" style="font-size:1.02rem; color:#059669;"></div><div id="res-level-sub" class="macro-sub">Классификация</div></div>
+                    <div class="macro-item"><div>Рабочий 5×5</div><div id="res-5x5" class="macro-val" style="color:#0284c7;"></div><div id="res-5x5-sub" class="macro-sub">~82.5% от 1ПМ</div></div>
+                </div>
+
+                <div id="warmup-protocol" style="background:#fff; padding:12px 14px; border-radius:12px; border:1px solid #86efac; margin-bottom:14px; font-size:0.88rem; overflow-wrap:break-word;"></div>
+
+                <div class="table-wrap">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>% 1ПМ</th>
+                                <th>Вес (шаг 2.5 кг)</th>
+                                <th>Повт.</th>
+                                <th>Тренировочная цель</th>
+                            </tr>
+                        </thead>
+                        <tbody id="rm-table-body"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ОТДЕЛ 7: ДНЕВНИК ЗАМЕРОВ И ПРОГРЕССА -->
+    <div id="tab-tracker" class="tab-content">
+        <div class="card">
+            <h2>📈 Дневник замеров, график динамики и силовые рекорды</h2>
+            <p style="color: var(--text-muted); margin-bottom: 18px;">Фиксируйте динамику веса, обхвата талии, груди и силовых показателей. Данные сохраняются в памяти браузера и доступны для экспорта в файл.</p>
+
+            <div class="grid-2">
+                <div class="form-group">
+                    <label>Вес тела (кг):</label>
+                    <input type="number" id="log-weight" value="100" step="0.1">
+                </div>
+                <div class="form-group">
+                    <label>Обхват талии (см):</label>
+                    <input type="number" id="log-waist" value="84" step="0.5">
+                </div>
+                <div class="form-group">
+                    <label>Обхват груди (см):</label>
+                    <input type="number" id="log-chest" value="110" step="0.5">
+                </div>
+                <div class="form-group">
+                    <label>Силовой результат / заметка:</label>
+                    <input type="text" id="log-note" placeholder="Например: Жим 102.5×5, Становая 180×6">
+                </div>
+            </div>
+            <button class="btn-primary" onclick="addLogEntry()">Сохранить замер в дневник</button>
+
+            <div class="tracker-toolbar">
+                <button class="btn-secondary" onclick="exportLogsJSON()">⬇️ Экспорт замеров (JSON)</button>
+                <button class="btn-secondary" onclick="document.getElementById('import-file').click()">⬆️ Импорт замеров (JSON)</button>
+                <input type="file" id="import-file" accept=".json" style="display:none;" onchange="importLogsJSON(event)">
+            </div>
+
+            <div id="progress-chart-box" class="chart-container" style="display:none;">
+                <h3 style="margin-top:0; margin-bottom:10px;">📊 Динамика веса (кг) и талии (см)</h3>
+                <div id="progress-chart-svg"></div>
+            </div>
+
+            <h3 style="margin-top:24px;">История ваших замеров:</h3>
+            <div class="log-list" id="log-list"></div>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    let selectedVisualFat = 16;
+    let currentCalculatedLBM = null;
+    let currentTargets = { kcal: 2400, protein: 190, fats: 90, carbs: 205 };
+
+    const PROFILE_STORAGE_KEY = 'mih_fit_profile_v4';
+    const LOGS_STORAGE_KEY = 'mih_fit_logs_v4';
+    const FOOD_DIARY_STORAGE_KEY = 'mih_fit_food_diary_v4';
+
+    const foodDatabase = [
+        { id: 'chicken_breast', name: 'Куриная грудка (отварная/запечённая)', kcal: 165, p: 31.0, f: 3.6, c: 0.0, keywords: ['курица', 'грудка', 'филе', 'куриное'] },
+        { id: 'chicken_thigh', name: 'Куриное бедро (без кожи)', kcal: 177, p: 20.0, f: 10.5, c: 0.0, keywords: ['бедро', 'куриные бедра', 'окорок'] },
+        { id: 'turkey_fillet', name: 'Филе индейки', kcal: 145, p: 29.0, f: 2.9, c: 0.0, keywords: ['индейка', 'индейки'] },
+        { id: 'beef_lean', name: 'Говядина постная', kcal: 187, p: 26.0, f: 9.0, c: 0.0, keywords: ['говядина', 'мясо', 'жаркое'] },
+        { id: 'eggs_whole', name: 'Яйцо куриное (~55 г/шт)', kcal: 143, p: 12.6, f: 9.9, c: 0.7, unitGrams: 55, keywords: ['яйцо', 'яйца', 'омлет', 'желток'] },
+        { id: 'egg_whites', name: 'Яичный белок', kcal: 52, p: 10.9, f: 0.2, c: 0.7, keywords: ['белок яичный', 'белки'] },
+        { id: 'tuna_own', name: 'Тунец в собственном соку', kcal: 116, p: 25.5, f: 1.0, c: 0.0, keywords: ['тунец', 'рыба'] },
+        { id: 'salmon', name: 'Лосось / сёмга', kcal: 208, p: 20.4, f: 13.4, c: 0.0, keywords: ['лосось', 'семга', 'сёмга', 'красная рыба'] },
+        { id: 'cottage_5', name: 'Творог 5%', kcal: 121, p: 17.2, f: 5.0, c: 1.8, keywords: ['творог', 'творожок'] },
+        { id: 'cottage_2', name: 'Творог 2%', kcal: 101, p: 18.0, f: 2.0, c: 2.0, keywords: ['обезжиренный творог', 'творог 2'] },
+        { id: 'milk_25', name: 'Молоко 2.5%', kcal: 52, p: 2.9, f: 2.5, c: 4.7, keywords: ['молоко'] },
+        { id: 'rice_cooked', name: 'Рис отварной', kcal: 130, p: 2.7, f: 0.3, c: 28.2, keywords: ['рис', 'плов'] },
+        { id: 'buckwheat_cooked', name: 'Гречка отварная', kcal: 110, p: 4.2, f: 1.1, c: 21.3, keywords: ['гречка', 'гречневая'] },
+        { id: 'oats_dry', name: 'Овсяные хлопья (сухие)', kcal: 370, p: 13.0, f: 6.5, c: 61.0, keywords: ['овсянка', 'овес', 'овёс', 'хлопья'] },
+        { id: 'pasta_cooked', name: 'Макароны отварные', kcal: 158, p: 5.8, f: 0.9, c: 30.9, keywords: ['макароны', 'паста', 'спагетти'] },
+        { id: 'potato_boiled', name: 'Картофель отварной', kcal: 82, p: 2.0, f: 0.4, c: 16.7, keywords: ['картофель', 'картошка'] },
+        { id: 'lavash', name: 'Лаваш тонкий', kcal: 275, p: 8.0, f: 1.2, c: 56.0, keywords: ['лаваш', 'ролл', 'шаурма'] },
+        { id: 'khlebtsy', name: 'Хлебцы рисовые / гречневые', kcal: 360, p: 8.5, f: 2.0, c: 74.0, keywords: ['хлебцы', 'хлебец'] },
+        { id: 'banana', name: 'Банан', kcal: 89, p: 1.1, f: 0.3, c: 22.8, keywords: ['банан', 'бананы'] },
+        { id: 'apple', name: 'Яблоко', kcal: 52, p: 0.3, f: 0.2, c: 13.8, keywords: ['яблоко', 'яблоки'] },
+        { id: 'olive_oil', name: 'Масло оливковое / растительное', kcal: 884, p: 0.0, f: 100.0, c: 0.0, keywords: ['масло', 'оливковое'] },
+        { id: 'whey_protein', name: 'Сывороточный протеин', kcal: 390, p: 78.0, f: 6.0, c: 7.0, keywords: ['протеин', 'вей', 'whey', 'скуп'] },
+        { id: 'creatine_item', name: 'Креатин моногидрат', kcal: 0, p: 0.0, f: 0.0, c: 0.0, keywords: ['креатин'] }
+    ];
+
+    let selectedFoodItem = foodDatabase[0];
+
+    const visualFatPresets = {
+        male: [
+            { pct: 8, title: '6–9% (Соревновательный)', desc: 'Глубокая прорисовка 6 кубиков пресса, сепарация всех мышечных групп, выраженные вены на прессе и руках.' },
+            { pct: 12, title: '10–14% (Атлетичный)', desc: 'Чёткий пресс в покое и при напряжении, видна косая мышца живота, чёткое разделение плеч и рук.' },
+            { pct: 16, title: '15–19% (Фитнес-форма)', desc: 'Плоский живот, верхние кубики слегка видны при хорошем освещении, умеренный мягкий рельеф.' },
+            { pct: 22, title: '20–24% (Массонабор)', desc: 'Пресс скрыт под слоем подкожного жира, талия сглажена, но сохраняется V-образный силуэт спины и плеч.' },
+            { pct: 28, title: '25%+ (Избыток жира)', desc: 'Выраженные отложения на животе и боках, отсутствие мышечной сепарации.' }
+        ],
+        female: [
+            { pct: 15, title: '14–17% (Атлетичный)', desc: 'Выраженный рельеф пресса, чёткие линии плеч, рук и ног, минимальный подкожный слой.' },
+            { pct: 20, title: '18–22% (Спортивный)', desc: 'Подтянутый плоский живот, вертикальные линии пресса, упругий спортивный силуэт.' },
+            { pct: 25, title: '23–27% (Фитнес норма)', desc: 'Здоровая женственная форма, мягкие контуры, талия чётко выражена.' },
+            { pct: 31, title: '28–33% (Умеренный запас)', desc: 'Небольшой мягкий слой на животе и бёдрах, сглаженный рельеф.' },
+            { pct: 37, title: '34%+ (Избыток жира)', desc: 'Выраженные отложения в области талии, бёдер и рук.' }
+        ]
+    };
+
+    function syncProfile(field, value) {
+        if (field === 'gender') {
+            document.getElementById('bf-gender').value = value;
+            document.getElementById('gender').value = value;
+            updateVisualCards();
+        } else if (field === 'height') {
+            document.getElementById('bf-height').value = value;
+            document.getElementById('height').value = value;
+        } else if (field === 'weight') {
+            document.getElementById('bf-weight').value = value;
+            document.getElementById('weight').value = value;
+            document.getElementById('calc-body-weight').value = value;
+            document.getElementById('log-weight').value = value;
+            const mihW = document.getElementById('mih-weight');
+            if (mihW) mihW.value = value;
+        } else if (field === 'waist') {
+            document.getElementById('bf-waist').value = value;
+            document.getElementById('log-waist').value = value;
+        }
+        saveProfileState();
+        calculateBodyComposition();
+        calculateNutrition();
+        calculateMIHNutrition();
+        checkStrength();
+    }
+
+    function saveProfileState() {
+        const state = {
+            gender: document.getElementById('bf-gender').value,
+            height: document.getElementById('bf-height').value,
+            weight: document.getElementById('bf-weight').value,
+            neck: document.getElementById('bf-neck').value,
+            waist: document.getElementById('bf-waist').value,
+            hip: document.getElementById('bf-hip').value,
+            wrist: document.getElementById('bf-wrist').value,
+            visualFat: selectedVisualFat,
+            age: document.getElementById('age').value,
+            targetWeight: document.getElementById('target-weight-input').value,
+            activity: document.getElementById('activity').value,
+            goal: document.getElementById('goal').value,
+            meals: document.getElementById('meals-count').value
+        };
+        try {
+            localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {}
+    }
+
+    function loadProfileState() {
+        let raw = null;
+        try {
+            raw = localStorage.getItem(PROFILE_STORAGE_KEY);
+        } catch (e) {}
+        if (!raw) return;
+        try {
+            const s = JSON.parse(raw);
+            if (s.gender) {
+                document.getElementById('bf-gender').value = s.gender;
+                document.getElementById('gender').value = s.gender;
+            }
+            if (s.height) {
+                document.getElementById('bf-height').value = s.height;
+                document.getElementById('height').value = s.height;
+            }
+            if (s.weight) {
+                document.getElementById('bf-weight').value = s.weight;
+                document.getElementById('weight').value = s.weight;
+                document.getElementById('calc-body-weight').value = s.weight;
+                document.getElementById('log-weight').value = s.weight;
+                const mihW = document.getElementById('mih-weight');
+                if (mihW) mihW.value = s.weight;
+            }
+            if (s.neck) document.getElementById('bf-neck').value = s.neck;
+            if (s.waist) {
+                document.getElementById('bf-waist').value = s.waist;
+                document.getElementById('log-waist').value = s.waist;
+            }
+            if (s.hip) document.getElementById('bf-hip').value = s.hip;
+            if (s.wrist) document.getElementById('bf-wrist').value = s.wrist;
+            if (s.visualFat) selectedVisualFat = Number(s.visualFat);
+            if (s.age) document.getElementById('age').value = s.age;
+            if (s.targetWeight) document.getElementById('target-weight-input').value = s.targetWeight;
+            if (s.activity) document.getElementById('activity').value = s.activity;
+            if (s.goal) document.getElementById('goal').value = s.goal;
+            if (s.meals) document.getElementById('meals-count').value = s.meals;
+        } catch (e) {}
+    }
+
+    function switchTab(tabName) {
+        document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+        document.querySelectorAll('.nav-btn').forEach(el => el.classList.remove('active'));
+        const targetTab = document.getElementById('tab-' + tabName);
+        const targetBtn = document.getElementById('btn-' + tabName);
+        if (targetTab) targetTab.classList.add('active');
+        if (targetBtn) targetBtn.classList.add('active');
+
+        if (tabName === 'nutrition') calculateMIHNutrition();
+        if (tabName === 'diary') renderFoodDiary();
+        if (tabName === 'exercises') filterExercises();
+        if (tabName === 'tracker') renderLogs();
+    }
+
+    function updateVisualCards() {
+        const gender = document.getElementById('bf-gender').value;
+        document.getElementById('hip-group').style.display = (gender === 'female') ? 'block' : 'none';
+        const grid = document.getElementById('visual-fat-grid');
+        grid.innerHTML = '';
+        const list = visualFatPresets[gender];
+        if (!list.some(item => item.pct === selectedVisualFat)) {
+            selectedVisualFat = list[2].pct;
+        }
+        list.forEach(item => {
+            const isSel = item.pct === selectedVisualFat ? 'selected' : '';
+            grid.innerHTML += `
+                <div class="fat-visual-card ${isSel}" onclick="selectVisualFat(${item.pct}, this)">
+                    <svg width="60" height="60" viewBox="0 0 80 80">
+                        <circle cx="40" cy="16" r="10" fill="#4f46e5"/>
+                        <path d="M24 32 Q40 28 56 32 L52 58 L28 58 Z" fill="${item.pct <= 16 ? '#06b6d4' : '#64748b'}"/>
+                        ${item.pct <= 16 ? '<line x1="40" y1="34" x2="40" y2="54" stroke="#fff" stroke-width="2"/><line x1="33" y1="40" x2="47" y2="40" stroke="#fff" stroke-width="2"/><line x1="33" y1="47" x2="47" y2="47" stroke="#fff" stroke-width="2"/>' : ''}
+                    </svg>
+                    <div><span class="fat-pct-badge">~${item.pct}% жира</span></div>
+                    <div style="font-weight:700; font-size:0.84rem; margin-bottom:4px;">${item.title}</div>
+                    <div class="fat-visual-desc">${item.desc}</div>
+                </div>
+            `;
+        });
+    }
+
+    function selectVisualFat(pct, el) {
+        selectedVisualFat = pct;
+        document.querySelectorAll('.fat-visual-card').forEach(c => c.classList.remove('selected'));
+        el.classList.add('selected');
+        saveProfileState();
+        calculateBodyComposition();
+        calculateNutrition();
+    }
+
+    function calculateBodyComposition() {
+        const gender = document.getElementById('bf-gender').value;
+        const height = parseFloat(document.getElementById('bf-height').value) || 180;
+        const weight = parseFloat(document.getElementById('bf-weight').value) || 80;
+        const neck = parseFloat(document.getElementById('bf-neck').value) || 38;
+        const waist = parseFloat(document.getElementById('bf-waist').value) || 80;
+        const hip = parseFloat(document.getElementById('bf-hip').value) || 95;
+        const wrist = parseFloat(document.getElementById('bf-wrist').value) || 18;
+
+        const hMeters = height / 100;
+        const bmi = weight / (hMeters * hMeters);
+        let bmiCat = 'Нормальный вес';
+        if (bmi < 18.5) bmiCat = 'Дефицит массы';
+        else if (bmi >= 25 && bmi < 30) bmiCat = 'Повышенный ИМТ (учитывайте мышечную массу)';
+        else if (bmi >= 30) bmiCat = 'Высокий ИМТ';
+
+        let navyFat = selectedVisualFat;
+        if (gender === 'male' && waist > neck) {
+            navyFat = 495 / (1.0324 - 0.19077 * Math.log10(waist - neck) + 0.15456 * Math.log10(height)) - 450;
+        } else if (gender === 'female' && (waist + hip) > neck) {
+            navyFat = 495 / (1.29579 - 0.35004 * Math.log10(waist + hip - neck) + 0.22100 * Math.log10(height)) - 450;
+        }
+        navyFat = Math.max(4, Math.min(50, navyFat));
+
+        const finalFat = (navyFat * 0.65) + (selectedVisualFat * 0.35);
+        const fatKg = weight * (finalFat / 100);
+        const lbm = weight - fatKg;
+        currentCalculatedLBM = lbm;
+
+        const ffmi = (lbm / (hMeters * hMeters)) + 6.1 * (1.8 - hMeters);
+
+        let somato = 'Мезоморф (средний костяк)';
+        if (gender === 'male') {
+            if (wrist < 17.5) somato = 'Эктоморф (тонкий костяк)';
+            else if (wrist > 20) somato = 'Эндоморф (широкий костяк)';
+        } else {
+            if (wrist < 15) somato = 'Эктоморф (тонкий костяк)';
+            else if (wrist > 17) somato = 'Эндоморф (широкий костяк)';
+        }
+
+        document.getElementById('res-bf-final').innerText = `${finalFat.toFixed(1)}%`;
+        document.getElementById('res-bf-methods').innerText = `Замеры: ${navyFat.toFixed(1)}% | Визуал: ${selectedVisualFat}%`;
+        document.getElementById('res-bmi').innerText = `${bmi.toFixed(1)}`;
+        document.getElementById('res-bmi-cat').innerText = bmiCat;
+        document.getElementById('res-lbm').innerText = `${lbm.toFixed(1)} кг`;
+        document.getElementById('res-fat-kg').innerText = `Жир: ${fatKg.toFixed(1)} кг`;
+        document.getElementById('res-ffmi').innerText = `${ffmi.toFixed(1)}`;
+        document.getElementById('res-somatotype').innerText = somato;
+
+        const markerPct = Math.min(96, Math.max(4, ((finalFat - 5) / 25) * 100));
+        document.getElementById('fat-marker').style.left = `${markerPct}%`;
+
+        const targetFatGoal = gender === 'male' ? 0.11 : 0.19;
+        const idealLeanWeight = lbm / (1 - targetFatGoal);
+        const diffWeight = weight - idealLeanWeight;
+
+        let ffmiDesc = ffmi >= 22 ? 'высокий уровень развития мускулатуры' : (ffmi >= 19.5 ? 'хорошая спортивная база' : 'есть отличный потенциал для роста мышц');
+        document.getElementById('res-body-advice').innerHTML = `
+            <p style="margin-bottom:6px;"><b>Анализ мускулатуры:</b> Ваш индекс безжировой массы (FFMI) равен <b>${ffmi.toFixed(1)}</b> — это ${ffmiDesc}.</p>
+            <p>${diffWeight > 0
+                ? `💡 <b>Расчёт рельефа:</b> Чтобы выйти на чёткий рельеф (${Math.round(targetFatGoal*100)}% жира) при сохранении всех ${lbm.toFixed(1)} кг сухой массы, ваш ориентировочный вес составит <b>~${idealLeanWeight.toFixed(1)} кг</b> (сбросить нужно около ${diffWeight.toFixed(1)} кг жира).`
+                : `🔥 <b>Отличная форма:</b> Вы уже находитесь на уровне ${finalFat.toFixed(1)}% жира! Можно работать в лёгком профиците на качественный рост мышц.`}</p>
+        `;
+        document.getElementById('bf-results').style.display = 'block';
+    }
+
+    function calculateNutrition() {
+        const weight = parseFloat(document.getElementById('weight').value) || 80;
+        const targetW = parseFloat(document.getElementById('target-weight-input').value) || 75;
+        const height = parseFloat(document.getElementById('height').value) || 180;
+        const age = parseInt(document.getElementById('age').value) || 20;
+        const gender = document.getElementById('gender').value;
+        const activity = parseFloat(document.getElementById('activity').value) || 1.55;
+        const goal = document.getElementById('goal').value;
+        const meals = parseInt(document.getElementById('meals-count').value) || 4;
+
+        const bmr = (10 * weight) + (6.25 * height) - (5 * age) + (gender === 'male' ? 5 : -161);
+        const tdee = Math.round(bmr * activity);
+        let cal = tdee;
+
+        if (goal === 'cut_soft') cal = Math.round(tdee * 0.85);
+        else if (goal === 'cut') cal = Math.round(tdee * 0.80);
+        else if (goal === 'mass') cal = Math.round(tdee * 1.15);
+
+        const effectiveLBM = currentCalculatedLBM || (weight * 0.82);
+        const protein = goal.startsWith('cut')
+            ? Math.round(effectiveLBM * 2.35)
+            : Math.round(effectiveLBM * 2.1);
+
+        const fats = Math.round(weight * 0.9);
+        const carbs = Math.max(80, Math.round((cal - (protein * 4 + fats * 9)) / 4));
+        const water = (weight * 0.035).toFixed(1);
+
+        currentTargets = { kcal: cal, protein, fats, carbs };
+
+        const diff = Math.abs(weight - targetW);
+        const weeklyRate = goal === 'cut' ? 0.8 : (goal === 'cut_soft' ? 0.5 : (goal === 'mass' ? 0.35 : 0));
+        const weeks = weeklyRate > 0 ? Math.ceil(diff / weeklyRate) : 0;
+
+        document.getElementById('res-calories').innerText = `Норма поддержания: ${tdee} ккал → Ваша цель: ${cal} ккал / сутки`;
+        document.getElementById('res-timeline').innerText = weeks > 0
+            ? `⏱️ Прогноз достижения веса ${targetW} кг: ~${weeks} нед. (при безопасном темпе ${weeklyRate} кг/нед без потери мышц)`
+            : `⚖️ Режим поддержания веса и рекомпозиции состава тела.`;
+
+        document.getElementById('res-protein').innerText = `${protein} г`;
+        document.getElementById('res-protein-meal').innerText = `~${Math.round(protein / meals)} г / приём`;
+        document.getElementById('res-fats').innerText = `${fats} г`;
+        document.getElementById('res-fats-meal').innerText = `~${Math.round(fats / meals)} г / приём`;
+        document.getElementById('res-carbs').innerText = `${carbs} г`;
+        document.getElementById('res-carbs-meal').innerText = `~${Math.round(carbs / meals)} г / приём`;
+        document.getElementById('res-water').innerText = `${water} л`;
+        document.getElementById('res-water-sub').innerText = `+ 5 г креатина ежедневно`;
+
+        document.getElementById('res-food-guide').innerHTML = `
+            <h5 style="font-size:0.98rem; color:#14532d; margin-bottom:8px;">🥗 Ориентир по продуктам на сутки (расчёт по сухой массе ${effectiveLBM.toFixed(1)} кг):</h5>
+            <ul style="padding-left:18px; color:#1e293b; line-height:1.65;">
+                <li><b>Источники белка (${protein} г):</b> ~${Math.round(protein * 3.5)} г куриного филе/индейки (в сыром виде) или комбинация: 4 яйца + 350 г филе + 200 г творога/тунца.</li>
+                <li><b>Источники углеводов (${carbs} г):</b> ~${Math.round(carbs * 1.4)} г сухой крупы (гречка, рис, овсянка), макароны твёрдых сортов, картофель, хлебцы перед тренировкой.</li>
+                <li><b>Источники жиров (${fats} г):</b> яичные желтки, орехи, оливковое/льняное масло, красная рыба, авокадо или сыр.</li>
+                <li><b>Клетчатка:</b> минимум 400–500 г свежих овощей и зелени ежедневно для пищеварения и сытости.</li>
+            </ul>
+        `;
+        document.getElementById('nutrition-results').style.display = 'block';
+        renderFoodDiary();
+    }
+
+    // === ДНЕВНИК ПИТАНИЯ В СТИЛЕ FATSECRET ===
+    function getFoodDiaryEntries() {
+        try {
+            return JSON.parse(localStorage.getItem(FOOD_DIARY_STORAGE_KEY) || '[]');
+        } catch (e) {
+            return [];
+        }
+    }
+
+    function saveFoodDiaryEntries(list) {
+        try {
+            localStorage.setItem(FOOD_DIARY_STORAGE_KEY, JSON.stringify(list));
+        } catch (e) {}
+    }
+
+    function renderFoodCatalog() {
+        const box = document.getElementById('fs-food-catalog');
+        const qInput = document.getElementById('fs-food-search');
+        if (!box || !qInput) return;
+
+        const q = qInput.value.trim().toLowerCase();
+        const matches = foodDatabase.filter(item =>
+            !q ||
+            item.name.toLowerCase().includes(q) ||
+            item.keywords.some(k => k.includes(q))
+        ).slice(0, 10);
+
+        if (matches.length === 0) {
+            box.innerHTML = '<div style="font-size:0.82rem; color:#64748b; padding:6px;">В базе совпадений нет — используйте ИИ-поиск выше или добавьте свой продукт.</div>';
+            return;
+        }
+
+        box.innerHTML = matches.map(item => `
+            <div class="fs-food-item ${selectedFoodItem && selectedFoodItem.id === item.id ? 'selected' : ''}" onclick="selectFoodItemById('${item.id}')">
+                <div>
+                    <div style="font-weight:700; font-size:0.86rem; color:#0f172a;">${item.name}</div>
+                    <div style="font-size:0.75rem; color:#475569;">100 г: <b>${item.kcal} ккал</b> • Б ${item.p} • Ж ${item.f} • У ${item.c}</div>
+                </div>
+                <span class="btn-secondary" style="padding:4px 9px; font-size:0.75rem;">Выбрать</span>
+            </div>
+        `).join('');
+    }
+
+    function selectFoodItemById(id) {
+        const found = foodDatabase.find(x => x.id === id);
+        if (!found) return;
+        selectedFoodItem = found;
+        if (found.unitGrams) {
+            const gEl = document.getElementById('fs-grams-input');
+            if (gEl) gEl.value = found.unitGrams;
+        }
+        renderFoodCatalog();
+        updateSelectedFoodPreview();
+    }
+
+    function updateSelectedFoodPreview() {
+        const nameEl = document.getElementById('fs-sel-name');
+        const macrosEl = document.getElementById('fs-sel-macros-line');
+        const gramsEl = document.getElementById('fs-grams-input');
+        if (!nameEl || !macrosEl || !gramsEl || !selectedFoodItem) return;
+
+        const grams = Math.max(1, parseFloat(gramsEl.value) || 100);
+        const factor = grams / 100;
+        const kcal = Math.round(selectedFoodItem.kcal * factor);
+        const p = (selectedFoodItem.p * factor).toFixed(1);
+        const f = (selectedFoodItem.f * factor).toFixed(1);
+        const c = (selectedFoodItem.c * factor).toFixed(1);
+
+        nameEl.textContent = `${selectedFoodItem.name} — ${grams} г`;
+        macrosEl.textContent = `${kcal} ккал • Б ${p} г • Ж ${f} г • У ${c} г`;
+    }
+
+    function runAIFoodLookup() {
+        const input = document.getElementById('fs-ai-query');
+        const badge = document.getElementById('fs-ai-badge');
+        const gramsInput = document.getElementById('fs-grams-input');
+        if (!input || !badge) return;
+
+        const rawQuery = input.value.trim();
+        if (!rawQuery) {
+            badge.style.display = 'flex';
+            badge.innerHTML = '<span>Напишите продукт и вес/штуки, например: <b>куриная грудка 200 г</b> или <b>яйца 3 шт</b>.</span>';
+            return;
+        }
+
+        const lower = rawQuery.toLowerCase();
+        let matched = foodDatabase.find(item =>
+            item.keywords.some(k => lower.includes(k)) || item.name.toLowerCase().includes(lower)
+        );
+
+        let grams = 100;
+        const pcsMatch = lower.match(/(\d+(?:[.,]\d+)?)\s*(шт|штук|яйц)/);
+        const grMatch = lower.match(/(\d+(?:[.,]\d+)?)\s*(г|гр|грамм|мл)/);
+
+        if (pcsMatch) {
+            const count = parseFloat(pcsMatch[1].replace(',', '.'));
+            const unitWeight = (matched && matched.unitGrams) ? matched.unitGrams : 60;
+            grams = Math.round(count * unitWeight);
+        } else if (grMatch) {
+            grams = Math.max(1, parseFloat(grMatch[1].replace(',', '.')));
+        } else {
+            const plainNum = lower.match(/\b(\d{2,4})\b/);
+            if (plainNum) grams = parseFloat(plainNum[1]);
+        }
+
+        if (!matched) {
+            let estKcal = 160, estP = 12, estF = 6, estC = 14;
+            if (lower.includes('куриц') || lower.includes('мяс') || lower.includes('рыб') || lower.includes('творог')) {
+                estKcal = 165; estP = 24; estF = 6; estC = 2;
+            } else if (lower.includes('рис') || lower.includes('гречк') || lower.includes('каш') || lower.includes('макарон') || lower.includes('хлеб')) {
+                estKcal = 140; estP = 4; estF = 2; estC = 27;
+            } else if (lower.includes('овощ') || lower.includes('салат') || lower.includes('огурец') || lower.includes('помидор')) {
+                estKcal = 28; estP = 1.2; estF = 0.2; estC = 5.0;
+            }
+            matched = {
+                id: 'ai_' + Date.now(),
+                name: `ИИ: ${rawQuery}`,
+                kcal: estKcal,
+                p: estP,
+                f: estF,
+                c: estC,
+                keywords: []
+            };
+        }
+
+        selectedFoodItem = matched;
+        if (gramsInput) gramsInput.value = grams;
+
+        const factor = grams / 100;
+        const kcal = Math.round(matched.kcal * factor);
+        const p = (matched.p * factor).toFixed(1);
+        const f = (matched.f * factor).toFixed(1);
+        const c = (matched.c * factor).toFixed(1);
+
+        badge.style.display = 'flex';
+        badge.innerHTML = `
+            <div>
+                <b>🤖 ИИ подобрал:</b> ${matched.name} (${grams} г) — <b>${kcal} ккал</b> • Б ${p} • Ж ${f} • У ${c}
+            </div>
+            <button type="button" class="btn-secondary" onclick="addSelectedFoodToDiary()">В дневник</button>
+        `;
+        updateSelectedFoodPreview();
+    }
+
+    function addSelectedFoodToDiary() {
+        if (!selectedFoodItem) return;
+        const grams = Math.max(1, parseFloat(document.getElementById('fs-grams-input').value) || 100);
+        const meal = document.getElementById('fs-meal-select').value;
+        const factor = grams / 100;
+
+        const list = getFoodDiaryEntries();
+        list.push({
+            id: Date.now() + Math.random(),
+            meal,
+            name: `${selectedFoodItem.name} (${grams} г)`,
+            kcal: Math.round(selectedFoodItem.kcal * factor),
+            p: Number((selectedFoodItem.p * factor).toFixed(1)),
+            f: Number((selectedFoodItem.f * factor).toFixed(1)),
+            c: Number((selectedFoodItem.c * factor).toFixed(1))
+        });
+        saveFoodDiaryEntries(list);
+        renderFoodDiary();
+    }
+
+    function addCustomFoodToDiary() {
+        const name = (document.getElementById('fs-custom-name').value || '').trim();
+        const kcal = parseFloat(document.getElementById('fs-custom-kcal').value) || 0;
+        const p = parseFloat(document.getElementById('fs-custom-p').value) || 0;
+        const f = parseFloat(document.getElementById('fs-custom-f').value) || 0;
+        const c = parseFloat(document.getElementById('fs-custom-c').value) || 0;
+        const meal = document.getElementById('fs-meal-select').value;
+        if (!name) return;
+
+        const list = getFoodDiaryEntries();
+        list.push({
+            id: Date.now() + Math.random(),
+            meal,
+            name,
+            kcal: Math.round(kcal),
+            p: Number(p.toFixed(1)),
+            f: Number(f.toFixed(1)),
+            c: Number(c.toFixed(1))
+        });
+        saveFoodDiaryEntries(list);
+
+        document.getElementById('fs-custom-name').value = '';
+        document.getElementById('fs-custom-kcal').value = '';
+        document.getElementById('fs-custom-p').value = '';
+        document.getElementById('fs-custom-f').value = '';
+        document.getElementById('fs-custom-c').value = '';
+        renderFoodDiary();
+    }
+
+    function deleteFoodDiaryEntry(id) {
+        saveFoodDiaryEntries(getFoodDiaryEntries().filter(x => x.id !== id));
+        renderFoodDiary();
+    }
+
+    function clearFoodDiary() {
+        saveFoodDiaryEntries([]);
+        renderFoodDiary();
+    }
+
+    function renderFoodDiary() {
+        const goalEl = document.getElementById('fs-goal-kcal');
+        const eatenEl = document.getElementById('fs-eaten-kcal');
+        const remEl = document.getElementById('fs-rem-kcal');
+        const remLabel = document.getElementById('fs-rem-label');
+        const barEl = document.getElementById('fs-kcal-bar');
+        const macrosEl = document.getElementById('fs-macros-summary');
+        const mealsEl = document.getElementById('fs-meals-container');
+        if (!goalEl || !eatenEl || !remEl || !macrosEl || !mealsEl) return;
+
+        const entries = getFoodDiaryEntries();
+        let totKcal = 0, totP = 0, totF = 0, totC = 0;
+        entries.forEach(e => {
+            totKcal += Number(e.kcal) || 0;
+            totP += Number(e.p) || 0;
+            totF += Number(e.f) || 0;
+            totC += Number(e.c) || 0;
+        });
+
+        const eatenKcal = Math.round(totKcal);
+        const goalKcal = currentTargets.kcal || 2400;
+        const diffKcal = goalKcal - eatenKcal;
+        const pct = Math.min(100, Math.max(0, (eatenKcal / Math.max(1, goalKcal)) * 100));
+
+        goalEl.textContent = goalKcal;
+        eatenEl.textContent = eatenKcal;
+        remEl.textContent = Math.abs(diffKcal);
+        remEl.style.color = diffKcal >= 0 ? '#34d399' : '#fb7185';
+        if (remLabel) remLabel.textContent = diffKcal >= 0 ? 'Осталось (ккал)' : 'Сверх цели (ккал)';
+        if (barEl) barEl.style.width = `${pct}%`;
+
+        const pPct = Math.min(100, Math.round((totP / Math.max(1, currentTargets.protein)) * 100));
+        const fPct = Math.min(100, Math.round((totF / Math.max(1, currentTargets.fats)) * 100));
+        const cPct = Math.min(100, Math.round((totC / Math.max(1, currentTargets.carbs)) * 100));
+
+        macrosEl.innerHTML = `
+            <div class="fs-macro-pill">
+                <div class="fs-macro-pill-top"><span>Белки</span><span>${totP.toFixed(1)} / ${currentTargets.protein} г</span></div>
+                <div class="fs-mini-bar"><div class="fs-mini-fill" style="width:${pPct}%; background:#38bdf8;"></div></div>
+            </div>
+            <div class="fs-macro-pill">
+                <div class="fs-macro-pill-top"><span>Жиры</span><span>${totF.toFixed(1)} / ${currentTargets.fats} г</span></div>
+                <div class="fs-mini-bar"><div class="fs-mini-fill" style="width:${fPct}%; background:#fbbf24;"></div></div>
+            </div>
+            <div class="fs-macro-pill">
+                <div class="fs-macro-pill-top"><span>Углеводы</span><span>${totC.toFixed(1)} / ${currentTargets.carbs} г</span></div>
+                <div class="fs-mini-bar"><div class="fs-mini-fill" style="width:${cPct}%; background:#34d399;"></div></div>
+            </div>
+        `;
+
+        const meals = [
+            { key: 'breakfast', label: '🌅 Завтрак' },
+            { key: 'lunch', label: '☀️ Обед' },
+            { key: 'dinner', label: '🌙 Ужин' },
+            { key: 'snack', label: '🍎 Перекус' }
+        ];
+
+        mealsEl.innerHTML = meals.map(m => {
+            const items = entries.filter(x => x.meal === m.key);
+            const mKcal = items.reduce((a, b) => a + (Number(b.kcal) || 0), 0);
+            const mP = items.reduce((a, b) => a + (Number(b.p) || 0), 0);
+            const mF = items.reduce((a, b) => a + (Number(b.f) || 0), 0);
+            const mC = items.reduce((a, b) => a + (Number(b.c) || 0), 0);
+
+            const bodyHtml = items.length === 0
+                ? `<div style="font-size:0.82rem; color:#94a3b8; padding:4px 0;">Записей пока нет</div>`
+                : items.map(it => `
+                    <div class="fs-log-row">
+                        <div>
+                            <div style="font-weight:700; color:#0f172a;">${it.name}</div>
+                            <div class="fs-log-sub">Б: ${it.p} г • Ж: ${it.f} г • У: ${it.c} г</div>
+                        </div>
+                        <div style="display:flex; align-items:center; gap:10px;">
+                            <b style="font-size:0.9rem; color:#0f172a;">${it.kcal} ккал</b>
+                            <button type="button" class="btn-del" onclick="deleteFoodDiaryEntry(${it.id})">✕</button>
+                        </div>
+                    </div>
+                `).join('');
+
+            return `
+                <div class="fs-meal-card">
+                    <div class="fs-meal-head">
+                        <div>
+                            <div class="fs-meal-title">${m.label}</div>
+                            <div style="font-size:0.75rem; color:#64748b;">Б ${mP.toFixed(1)} г • Ж ${mF.toFixed(1)} г • У ${mC.toFixed(1)} г</div>
+                        </div>
+                        <div class="fs-meal-kcal">${Math.round(mKcal)} ккал</div>
+                    </div>
+                    ${bodyHtml}
+                </div>
+            `;
+        }).join('');
+    }
+
+    function calculateMIHNutrition() {
+        const weightEl = document.getElementById("mih-weight");
+        const goalEl = document.getElementById("mih-goal");
+        const activityEl = document.getElementById("mih-activity");
+        const creatineModeEl = document.getElementById("mih-creatine-mode");
+        const macroOut = document.getElementById("mih-macro-output");
+        const suppOut = document.getElementById("mih-supp-output");
+        if (!weightEl || !goalEl || !activityEl || !creatineModeEl || !macroOut || !suppOut) return;
+
+        const weight = Math.max(40, parseFloat(weightEl.value) || 85);
+        const goal = goalEl.value;
+        const activity = parseInt(activityEl.value, 10) || 4;
+        const creatineMode = creatineModeEl.value;
+
+        let kcalPerKg = goal === "cut" ? 26 : goal === "bulk" ? 36 : 31;
+        if (activity >= 6) kcalPerKg += 2;
+        if (activity <= 3) kcalPerKg -= 1;
+
+        const kcal = Math.round(weight * kcalPerKg);
+        const protein = Math.round(weight * (goal === "cut" ? 2.1 : 1.9));
+        const fat = Math.round(weight * (goal === "cut" ? 0.9 : 1.0));
+        const carbs = Math.max(50, Math.round((kcal - protein * 4 - fat * 9) / 4));
+        const waterLiters = (weight * 0.035 + (activity >= 5 ? 0.5 : 0.3)).toFixed(1);
+
+        macroOut.innerHTML = `
+          <div class="mih-macro-box"><b>${kcal}</b><span>ккал/сут</span></div>
+          <div class="mih-macro-box"><b>${protein} г</b><span>Белки</span></div>
+          <div class="mih-macro-box"><b>${fat} г / ${carbs} г</b><span>Жиры / Угл.</span></div>
+          <div class="mih-macro-box"><b>${waterLiters} л</b><span>Вода/сут</span></div>
+        `;
+
+        const wheyPortions = goal === "cut" ? "1–2 порции (30–60 г порошка)" : "1 порция (30–35 г порошка)";
+        const creatineDaily = creatineMode === "load"
+          ? `${Math.min(25, Math.round(weight * 0.25))} г/сут (4 приёма по 5 г)`
+          : `${Math.max(5, Math.round(weight * 0.05))} г/сут`;
+        const bcaaDose = goal === "cut"
+          ? `${Math.round(weight * 0.12)} г`
+          : `${Math.round(weight * 0.08)} г`;
+        const betaAlanine = (weight * 0.055).toFixed(1);
+        const citrulline = weight >= 85 ? "8 г" : "6 г";
+        const caffeine = `${Math.round(weight * 3)}–${Math.min(400, Math.round(weight * 4.5))} мг`;
+        const omega3 = goal === "cut" ? "2000–2500 мг (EPA+DHA)" : "1500–2000 мг (EPA+DHA)";
+        const magnesium = `${Math.round(weight * 4.5)} мг`;
+
+        const supplements = [
+          {
+            name: "Протеин (сывороточный / изолят)",
+            dose: wheyPortions,
+            desc: `Закрывает дефицит из общей нормы ${protein} г белка в сутки. На сушке лучше изолят (меньше жиров и лактозы).`,
+            timing: "Приём: после тренировки или между приёмами пищи при недобере белка."
+          },
+          {
+            name: "Креатин моногидрат",
+            dose: creatineDaily,
+            desc: "Повышает запасы фосфокреатина, силовые показатели и рабочую мощность в подходах на 4–12 повторений.",
+            timing: "Приём: ежедневно (в т.ч. в дни отдыха), запивая водой или со сладким приёмом пищи."
+          },
+          {
+            name: "BCAA / EAA (незаменимые аминокислоты)",
+            dose: bcaaDose,
+            desc: goal === "cut"
+              ? "На дефиците калорий снижает катаболизм мышечной ткани во время длительных или утренних тренировок."
+              : "При достаточном количестве цельного белка и протеина используется опционально на длительных сессиях.",
+            timing: "Приём: размешать в воде и пить во время тренировки."
+          },
+          {
+            name: "Бета-аланин",
+            dose: `${betaAlanine} г/сут`,
+            desc: "Повышает уровень карнозина в мышцах, задерживает закисление и отодвигает жжение в многоповторных подходах.",
+            timing: "Приём: разделить на 2 приёма в течение дня (по ~2–3 г), чтобы избежать сильного покалывания кожи."
+          },
+          {
+            name: "Цитруллин малат (2:1)",
+            dose: citrulline,
+            desc: "Усиливает выработку оксида азота (NO), улучшает кровоток (памп) и ускоряет выведение аммиака.",
+            timing: "Приём: за 30–40 минут до тренировки."
+          },
+          {
+            name: "Кофеин (безводный / предтрен)",
+            dose: caffeine,
+            desc: "Стимулирует ЦНС, повышает концентрацию и болевой порог на тяжёлых базовых тренировках.",
+            timing: "Приём: за 30–45 минут до тренировки, не позднее чем за 6 часов до сна."
+          },
+          {
+            name: "Омега-3 (сумма EPA + DHA)",
+            dose: omega3,
+            desc: "Поддерживает сердечно-сосудистую систему, суставы и снижает системное воспаление после тяжёлых нагрузок.",
+            timing: "Приём: во время приёма пищи, содержащего жиры."
+          },
+          {
+            name: "Магний (цитрат или глицинат) + Витамин D3",
+            dose: `${magnesium} Mg + 2000–4000 МЕ D3`,
+            desc: "Восстановление нервной системы, профилактика судорог, качество сна и поддержка гормонального фона.",
+            timing: "Приём: D3 — утром с завтраком; магний — вечером за 1 час до сна."
+          }
+        ];
+
+        suppOut.innerHTML = supplements.map(item => `
+          <div class="mih-supp-item">
+            <div class="mih-supp-head">
+              <span class="mih-supp-name">${item.name}</span>
+              <span class="mih-supp-dose">${item.dose}</span>
+            </div>
+            <p class="mih-supp-desc">${item.desc}</p>
+            <div class="mih-supp-timing">${item.timing}</div>
+          </div>
+        `).join("");
+    }
+
+    // === УНИКАЛЬНЫЕ СХЕМЫ И ПОЭТАПНЫЕ КАРТИНКИ ДЛЯ КАЖДОГО УПРАЖНЕНИЯ ===
+    const catAccentColors = {
+        chest: '#4f46e5',
+        back: '#0284c7',
+        legs: '#059669',
+        shoulders: '#d97706',
+        arms: '#7c3aed',
+        core: '#e11d48'
+    };
+
+    const catLabels = {
+        chest: 'Грудные мышцы',
+        back: 'Мышцы спины',
+        legs: 'Ноги и ягодицы',
+        shoulders: 'Дельтовидные мышцы',
+        arms: 'Бицепс / Трицепс',
+        core: 'Мышцы кора и пресса'
+    };
+
+    function detectPattern(name, category) {
+        const n = name.toLowerCase();
+        if (category === 'core') {
+            if (n.includes('вис') || n.includes('уголок') || n.includes('колен')) return 'hang_core';
+            if (n.includes('планк') || n.includes('ролик') || n.includes('лодочк') || n.includes('касания')) return 'plank_core';
+            return 'crunch_core';
+        }
+        if (category === 'legs') {
+            if (n.includes('тяг') || n.includes('мост') || n.includes('сгибани') || n.includes('нордик')) return 'hinge_leg';
+            if (n.includes('носк')) return 'calf_leg';
+            return 'squat_leg';
+        }
+        if (category === 'back') {
+            if (n.includes('подтягиван') || n.includes('верхнего блока') || n.includes('вис') || n.includes('пуловер')) return 'pull_vertical';
+            if (n.includes('станов')) return 'deadlift_back';
+            if (n.includes('шраг')) return 'shrug_back';
+            return 'row_back';
+        }
+        if (category === 'shoulders') {
+            if (n.includes('мах') || n.includes('разведен') || n.includes('обратн') || n.includes('канат')) return 'raise_shoulder';
+            return 'press_shoulder';
+        }
+        if (category === 'arms') {
+            if (n.includes('трицепс') || n.includes('французск') || n.includes('разгибани') || n.includes('брусьях') || n.includes('узким') || n.includes('кикбэк')) return 'tricep_arm';
+            return 'bicep_arm';
+        }
+        if (n.includes('брусьях') || n.includes('отжимани')) return 'dips_chest';
+        if (n.includes('сведен') || n.includes('разведен') || n.includes('бабочк') || n.includes('пуловер')) return 'fly_chest';
+        return 'press_chest';
+    }
+
+    function buildExercisePhaseSVG(pattern, phaseIdx, accent, idxSeed) {
+        // phaseIdx: 0 = исходное положение, 1 = рабочая фаза, 2 = пик / возврат
+        const skin = '#eab38f';
+        const shirt = '#1e293b';
+        const pants = '#334155';
+        const bar = '#64748b';
+        const plate = '#0f172a';
+        const arrowCol = phaseIdx === 0 ? '#0ea5e9' : (phaseIdx === 1 ? '#10b981' : '#f59e0b');
+        const angleShift = ((idxSeed % 5) - 2) * 2;
+
+        if (pattern === 'press_chest' || pattern === 'fly_chest') {
+            const barY = phaseIdx === 0 ? 64 : (phaseIdx === 1 ? 94 : 60);
+            const armPath = phaseIdx === 0
+                ? `M144 114 L144 66`
+                : (phaseIdx === 1
+                    ? `M144 114 L124 96 L144 96`
+                    : `M144 114 L144 62`);
+            const isFly = pattern === 'fly_chest';
+            return `<svg width="100%" height="100%" viewBox="0 0 240 165">
+                <rect x="38" y="122" width="150" height="9" rx="4" fill="#475569"/>
+                <rect x="60" y="131" width="10" height="24" fill="#1e293b"/>
+                <rect x="165" y="131" width="10" height="24" fill="#1e293b"/>
+                <circle cx="162" cy="112" r="11" fill="${skin}"/>
+                <path d="M92 114 L154 112 L156 122 L92 122 Z" fill="${shirt}"/>
+                <path d="M92 116 L60 124 L48 152" stroke="${pants}" stroke-width="9" fill="none" stroke-linecap="round"/>
+                <path d="${armPath}" stroke="${skin}" stroke-width="8.5" fill="none" stroke-linecap="round"/>
+                ${isFly
+                    ? `<circle cx="144" cy="${barY}" r="7" fill="${plate}"/><path d="M120 ${barY-14} Q144 ${barY-24} 168 ${barY-14}" stroke="${accent}" stroke-width="2.5" stroke-dasharray="4,3" fill="none"/>`
+                    : `<line x1="88" y1="${barY}" x2="205" y2="${barY}" stroke="${bar}" stroke-width="5"/><ellipse cx="102" cy="${barY}" rx="6" ry="20" fill="${plate}"/><ellipse cx="192" cy="${barY}" rx="6" ry="20" fill="${plate}"/>`
+                }
+                <ellipse cx="132" cy="115" rx="13" ry="6" fill="${accent}" opacity="0.35"/>
+                <path d="M216 ${phaseIdx===1?62:96} L216 ${phaseIdx===1?96:62}" stroke="${arrowCol}" stroke-width="3.5" stroke-linecap="round"/>
+                <circle cx="24" cy="24" r="10" fill="${accent}"/><text x="24" y="28" text-anchor="middle" fill="#fff" font-size="11" font-weight="800">${phaseIdx+1}</text>
+            </svg>`;
+        }
+
+        if (pattern === 'dips_chest') {
+            const torsoY = phaseIdx === 0 ? 54 : (phaseIdx === 1 ? 82 : 52);
+            const lean = phaseIdx === 1 ? 14 : 6;
+            return `<svg width="100%" height="100%" viewBox="0 0 240 165">
+                <line x1="65" y1="92" x2="175" y2="92" stroke="#475569" stroke-width="6" stroke-linecap="round"/>
+                <circle cx="${120+lean}" cy="${torsoY}" r="11" fill="${skin}"/>
+                <path d="M${108+lean} ${torsoY+13} L${132+lean} ${torsoY+13} L126 ${torsoY+52} L112 ${torsoY+52} Z" fill="${shirt}"/>
+                <path d="M114 ${torsoY+52} L108 ${torsoY+84} M124 ${torsoY+52} L134 ${torsoY+80}" stroke="${pants}" stroke-width="9" fill="none" stroke-linecap="round"/>
+                <path d="M${112+lean} ${torsoY+16} L116 92" stroke="${skin}" stroke-width="8" fill="none" stroke-linecap="round"/>
+                <ellipse cx="${120+lean}" cy="${torsoY+24}" rx="12" ry="8" fill="${accent}" opacity="0.32"/>
+                <path d="M198 ${phaseIdx===1?52:86} L198 ${phaseIdx===1?86:52}" stroke="${arrowCol}" stroke-width="3.5" stroke-linecap="round"/>
+                <circle cx="24" cy="24" r="10" fill="${accent}"/><text x="24" y="28" text-anchor="middle" fill="#fff" font-size="11" font-weight="800">${phaseIdx+1}</text>
+            </svg>`;
+        }
+
+        if (pattern === 'pull_vertical') {
+            const bodyY = phaseIdx === 0 ? 66 : (phaseIdx === 1 ? 48 : 64);
+            return `<svg width="100%" height="100%" viewBox="0 0 240 165">
+                <line x1="55" y1="22" x2="185" y2="22" stroke="#334155" stroke-width="7" stroke-linecap="round"/>
+                <circle cx="120" cy="${bodyY}" r="11" fill="${skin}"/>
+                <path d="M107 ${bodyY+13} L133 ${bodyY+13} L129 ${bodyY+52} L111 ${bodyY+52} Z" fill="${shirt}"/>
+                <path d="M114 ${bodyY+52} L112 ${bodyY+86} M126 ${bodyY+52} L128 ${bodyY+86}" stroke="${pants}" stroke-width="8.5" fill="none" stroke-linecap="round"/>
+                <path d="M108 ${bodyY+15} L92 24 M132 ${bodyY+15} L148 24" stroke="${skin}" stroke-width="7.5" fill="none" stroke-linecap="round"/>
+                <path d="M111 ${bodyY+22} L109 ${bodyY+46} M129 ${bodyY+22} L131 ${bodyY+46}" stroke="${accent}" stroke-width="4" opacity="0.6"/>
+                <path d="M204 ${phaseIdx===1?115:65} L204 ${phaseIdx===1?65:115}" stroke="${arrowCol}" stroke-width="3.5" stroke-linecap="round"/>
+                <circle cx="24" cy="24" r="10" fill="${accent}"/><text x="24" y="28" text-anchor="middle" fill="#fff" font-size="11" font-weight="800">${phaseIdx+1}</text>
+            </svg>`;
+        }
+
+        if (pattern === 'row_back' || pattern === 'deadlift_back' || pattern === 'shrug_back') {
+            const hipY = pattern === 'deadlift_back' ? (phaseIdx === 0 ? 104 : (phaseIdx === 1 ? 74 : 102)) : 84;
+            const barY = pattern === 'shrug_back' ? (phaseIdx === 1 ? 102 : 112) : (phaseIdx === 0 ? 128 : (phaseIdx === 1 ? 92 : 124));
+            return `<svg width="100%" height="100%" viewBox="0 0 240 165">
+                <line x1="25" y1="146" x2="215" y2="146" stroke="#94a3b8" stroke-width="3"/>
+                <circle cx="122" cy="${hipY-38}" r="10.5" fill="${skin}"/>
+                <path d="M114 ${hipY-26} L108 ${hipY}" stroke="${shirt}" stroke-width="14" stroke-linecap="round"/>
+                <path d="M108 ${hipY} L94 122 L98 146" stroke="${pants}" stroke-width="9" fill="none" stroke-linecap="round"/>
+                <path d="M114 ${hipY-22} L118 ${barY}" stroke="${skin}" stroke-width="8" fill="none" stroke-linecap="round"/>
+                <line x1="72" y1="${barY}" x2="155" y2="${barY}" stroke="${bar}" stroke-width="5"/>
+                <circle cx="82" cy="${barY}" r="15" fill="${plate}"/>
+                <ellipse cx="110" cy="${hipY-16}" rx="12" ry="6" fill="${accent}" opacity="0.38"/>
+                <path d="M196 ${phaseIdx===1?126:90} L196 ${phaseIdx===1?90:126}" stroke="${arrowCol}" stroke-width="3.5" stroke-linecap="round"/>
+                <circle cx="24" cy="24" r="10" fill="${accent}"/><text x="24" y="28" text-anchor="middle" fill="#fff" font-size="11" font-weight="800">${phaseIdx+1}</text>
+            </svg>`;
+        }
+
+        if (pattern === 'squat_leg' || pattern === 'hinge_leg' || pattern === 'calf_leg') {
+            const kneeX = pattern === 'hinge_leg' ? 112 : (phaseIdx === 1 ? 102 : 118);
+            const hipY = phaseIdx === 1 ? 106 : 78;
+            const barY = hipY - 34;
+            return `<svg width="100%" height="100%" viewBox="0 0 240 165">
+                <line x1="25" y1="148" x2="215" y2="148" stroke="#94a3b8" stroke-width="3"/>
+                <circle cx="124" cy="${barY-14}" r="10.5" fill="${skin}"/>
+                <path d="M122 ${barY} L118 ${hipY}" stroke="${shirt}" stroke-width="13" stroke-linecap="round"/>
+                <path d="M118 ${hipY} L${kneeX} ${hipY+22} L116 148" stroke="${pants}" stroke-width="10" fill="none" stroke-linecap="round"/>
+                <line x1="88" y1="${barY}" x2="158" y2="${barY}" stroke="${bar}" stroke-width="5"/>
+                <ellipse cx="96" cy="${barY}" rx="6" ry="18" fill="${plate}"/>
+                <ellipse cx="106" cy="${hipY+12}" rx="12" ry="8" fill="${accent}" opacity="0.35"/>
+                <path d="M198 ${phaseIdx===1?64:108} L198 ${phaseIdx===1?108:64}" stroke="${arrowCol}" stroke-width="3.5" stroke-linecap="round"/>
+                <circle cx="24" cy="24" r="10" fill="${accent}"/><text x="24" y="28" text-anchor="middle" fill="#fff" font-size="11" font-weight="800">${phaseIdx+1}</text>
+            </svg>`;
+        }
+
+        if (pattern === 'raise_shoulder' || pattern === 'press_shoulder') {
+            const handY = pattern === 'press_shoulder'
+                ? (phaseIdx === 0 ? 58 : (phaseIdx === 1 ? 26 : 56))
+                : (phaseIdx === 0 ? 96 : (phaseIdx === 1 ? 42 : 92));
+            const handX = pattern === 'raise_shoulder' && phaseIdx === 1 ? 176 : 156;
+            return `<svg width="100%" height="100%" viewBox="0 0 240 165">
+                <line x1="25" y1="148" x2="215" y2="148" stroke="#94a3b8" stroke-width="3"/>
+                <circle cx="120" cy="44" r="11" fill="${skin}"/>
+                <path d="M108 58 L132 58 L129 102 L111 102 Z" fill="${shirt}"/>
+                <path d="M114 102 L110 148 M126 102 L130 148" stroke="${pants}" stroke-width="9" fill="none" stroke-linecap="round"/>
+                <path d="M130 62 L${handX} ${handY}" stroke="${skin}" stroke-width="8" fill="none" stroke-linecap="round"/>
+                <rect x="${handX-8}" y="${handY-5}" width="16" height="8" rx="2" fill="${plate}"/>
+                <circle cx="130" cy="62" r="9" fill="${accent}" opacity="0.4"/>
+                <path d="M202 ${phaseIdx===1?92:42} L202 ${phaseIdx===1?42:92}" stroke="${arrowCol}" stroke-width="3.5" stroke-linecap="round"/>
+                <circle cx="24" cy="24" r="10" fill="${accent}"/><text x="24" y="28" text-anchor="middle" fill="#fff" font-size="11" font-weight="800">${phaseIdx+1}</text>
+            </svg>`;
+        }
+
+        if (pattern === 'bicep_arm' || pattern === 'tricep_arm') {
+            const elbowX = 126, elbowY = 86;
+            const wristX = pattern === 'bicep_arm'
+                ? (phaseIdx === 1 ? 138 : 148)
+                : (phaseIdx === 1 ? 142 : 114);
+            const wristY = pattern === 'bicep_arm'
+                ? (phaseIdx === 1 ? 52 : 116)
+                : (phaseIdx === 1 ? 122 : 52);
+            return `<svg width="100%" height="100%" viewBox="0 0 240 165">
+                <circle cx="116" cy="38" r="11" fill="${skin}"/>
+                <path d="M104 52 L128 52 L125 98 L107 98 Z" fill="${shirt}"/>
+                <path d="M110 98 L106 146 M122 98 L128 146" stroke="${pants}" stroke-width="9" fill="none" stroke-linecap="round"/>
+                <path d="M125 56 L${elbowX} ${elbowY} L${wristX} ${wristY}" stroke="${skin}" stroke-width="8" fill="none" stroke-linecap="round"/>
+                <circle cx="${wristX}" cy="${wristY}" r="7" fill="${plate}"/>
+                <ellipse cx="132" cy="72" rx="10" ry="7" fill="${accent}" opacity="0.4"/>
+                <path d="M196 ${phaseIdx===1?105:55} L196 ${phaseIdx===1?55:105}" stroke="${arrowCol}" stroke-width="3.5" stroke-linecap="round"/>
+                <circle cx="24" cy="24" r="10" fill="${accent}"/><text x="24" y="28" text-anchor="middle" fill="#fff" font-size="11" font-weight="800">${phaseIdx+1}</text>
+            </svg>`;
+        }
+
+        // Core (crunch_core, plank_core, hang_core)
+        const liftY = phaseIdx === 1 ? 82 : 112;
+        return `<svg width="100%" height="100%" viewBox="0 0 240 165">
+            <line x1="25" y1="138" x2="215" y2="138" stroke="#94a3b8" stroke-width="3"/>
+            <circle cx="${phaseIdx===1?132:72}" cy="${liftY-14}" r="10.5" fill="${skin}"/>
+            <path d="M${phaseIdx===1?126:82} ${liftY} L124 128" stroke="${shirt}" stroke-width="12" stroke-linecap="round"/>
+            <path d="M124 128 L164 ${phaseIdx===1?94:128} L188 ${phaseIdx===1?114:134}" stroke="${pants}" stroke-width="9" fill="none" stroke-linecap="round"/>
+            <ellipse cx="128" cy="118" rx="14" ry="8" fill="${accent}" opacity="0.4"/>
+            <path d="M202 ${phaseIdx===1?124:84} L202 ${phaseIdx===1?84:124}" stroke="${arrowCol}" stroke-width="3.5" stroke-linecap="round"/>
+            <circle cx="24" cy="24" r="10" fill="${accent}"/><text x="24" y="28" text-anchor="middle" fill="#fff" font-size="11" font-weight="800">${phaseIdx+1}</text>
+        </svg>`;
+    }
+
+    function buildExerciseSteps(name, catLabel, desc, pattern, accent, idxSeed) {
+        const s1Title = 'Исходное положение';
+        const s2Title = 'Рабочая фаза (усилие)';
+        const s3Title = 'Пиковое сокращение и возврат';
+
+        const s1Text = `Займите устойчивую позицию для «${name}» (${catLabel}): зафиксируйте нейтральное положение позвоночника, включите кор и возьмитесь за снаряд/опору под контролем.`;
+        const s2Text = `Плавно выполните рабочее движение под нагрузкой без рывков корпуса. ${desc}`;
+        const s3Text = `Зафиксируйте пик движения на 0.5–1 сек и подконтрольно вернитесь в исходную точку, сохраняя напряжение целевой мышцы (вариация #${idxSeed + 1}).`;
+
+        return [0, 1, 2].map(stepIdx => ({
+            num: `Этап ${stepIdx + 1}`,
+            title: [s1Title, s2Title, s3Title][stepIdx],
+            text: [s1Text, s2Text, s3Text][stepIdx],
+            svg: buildExercisePhaseSVG(pattern, stepIdx, accent, idxSeed)
+        }));
+    }
+
+    const realExercisesDB = {
+        chest: [
+            ['Жим штанги лёжа на горизонтальной скамье', 'Главное базовое упражнение на всю грудную мышцу, передние дельты и трицепсы. Сведите лопатки, опускайте гриф на низ груди.'],
+            ['Жим гантелей на наклонной скамье (30°)', 'Акцент на верхний (ключичный) пучок грудных мышц с глубоким растяжением в нижней точке.'],
+            ['Жим штанги на наклонной скамье', 'Силовая проработка верха груди. Держите локти под углом ~45–60° к корпусу.'],
+            ['Отжимания на брусьях с акцентом на грудь', 'Наклоните корпус вперёд на 25–30°, слегка разведите локти в стороны для растяжения грудных.'],
+            ['Сведение рук в кроссовере сверху вниз', 'Изолирующая проработка нижней и внутренней части груди с пиковым сокращением.'],
+            ['Разведение гантелей лёжа на горизонтальной скамье', 'Глубокое растяжение грудных волокон под полным контролем без провала локтей ниже скамьи.'],
+            ['Жим в тренажёре Хаммер сидя', 'Безопасная конвергентная траектория для работы до полного мышечного отказа.'],
+            ['Сведение рук в тренажёре Бабочка (Pec-Deck)', 'Изоляция внутренней области грудных мышц без нагрузки на локтевые суставы.'],
+            ['Жим гантелей лёжа нейтральным хватом', 'Разгружает переднюю дельту и плечевой сустав, акцентирует центр груди.'],
+            ['Отжимания от пола с широкой постановкой рук', 'Классическое базовое движение с собственным весом для выносливости и пампинга.'],
+            ['Пуловер с гантелью лёжа поперёк скамьи', 'Растяжение грудной клетки, проработка зубчатых и широчайших мышц.'],
+            ['Жим штанги на скамье с обратным наклоном', 'Прицельная нагрузка на нижний пучок большой грудной мышцы.'],
+            ['Сведение рук в кроссовере снизу вверх', 'Изоляция верхнего пучка грудных мышц по восходящей дуге.'],
+            ['Жим Свенда с блинами стоя', 'Постоянное изометрическое сжатие внутренней части грудных мышц.'],
+            ['Отжимания с ногами на возвышении', 'Смещение вектора нагрузки на верх груди и передние дельты.'],
+            ['Жим штанги в машине Смита на наклоне', 'Строго фиксированная траектория для добивки верхнего отдела груди.'],
+            ['Плиометрические отжимания с хлопком', 'Развитие взрывной мощности грудных мышц и скорости жимового усилия.'],
+            ['Сведение гантелей на наклонной скамье (30°)', 'Растяжение верхнего отдела грудных с умеренным весом.'],
+            ['Жим одной гантели лёжа на скамье', 'Асимметричная нагрузка, активно включающая стабилизаторы кора.'],
+            ['Отжимания на гимнастических кольцах', 'Максимальная стабилизация и глубокое сокращение грудных за счёт сведения кистей.']
+        ],
+        back: [
+            ['Становая тяга классическая', 'Мощнейшее базовое движение для всей задней цепи: разгибатели спины, широчайшие, трапеции, ягодицы и хват.'],
+            ['Подтягивания широким хватом к груди', 'Формирование V-образного силуэта и ширины широчайших мышц спины.'],
+            ['Тяга штанги в наклоне к поясу', 'Базовое упражнение для толщины и плотности мышц середины спины.'],
+            ['Тяга верхнего блока к груди широким хватом', 'Контролируемая проработка широчайших с фиксацией бёдер валиком.'],
+            ['Тяга горизонтального блока к поясу', 'Проработка ромбовидных, трапециевидных и нижней части широчайших мышц.'],
+            ['Тяга гантели одной рукой в упоре о скамью', 'Максимальная амплитуда растяжения и сокращения каждой половины спины.'],
+            ['Тяга Т-грифа в упоре грудью', 'Изолированная работа на толщину спины без осевой нагрузки на поясницу.'],
+            ['Подтягивания обратным хватом (на низ спины и бицепс)', 'Усиленное растяжение нижних пучков широчайших мышц.'],
+            ['Пуловер в верхнем блоке прямыми руками', 'Изоляция широчайших без участия бицепса, отличная разминка перед тягами.'],
+            ['Шраги со штангой стоя', 'Прицельная силовая проработка верхней порции трапеций.'],
+            ['Гиперэкстензия (разгибания спины)', 'Укрепление поясничного отдела, разгибателей позвоночника и ягодичных мышц.'],
+            ['Тяга верхнего блока узким параллельным хватом', 'Глубокая проработка центра и низа широчайших мышц.'],
+            ['Австралийские подтягивания на низкой перекладине', 'Проработка ромбовидных мышц, середины трапеций и задних дельт.'],
+            ['Шраги с гантелями сидя', 'Исключает раскачку корпусом и изолирует трапециевидные мышцы.'],
+            ['Тяга штанги Пендли с пола', 'Взрывная тяга из мёртвой точки для развития мощности верха спины.'],
+            ['Тяга в тренажёре Хаммер сверху', 'Мощное движение на широчайшие с возможностью работать каждой рукой отдельно.'],
+            ['Вис на турнике с активацией лопаток', 'Укрепление хвата, декомпрессия позвоночника и база для переднего виса.'],
+            ['Румынская тяга со штангой', 'Укрепление разгибателей спины, бицепса бедра и ягодиц.'],
+            ['Тяга каната к лицу (Face Pull)', 'Здоровье вращательной манжеты плеча, задние дельты и средняя трапеция.'],
+            ['Шраги в тренажёре Смита за спиной', 'Смещение акцента на среднюю и нижнюю часть трапеций.']
+        ],
+        legs: [
+            ['Жим ногами в тренажёре под 45°', 'Мощная силовая нагрузка на квадрицепсы и ягодицы без компрессии позвоночника.'],
+            ['Приседания со штангой на спине', 'Классическое базовое упражнение для общего массива мышц ног и кора.'],
+            ['Болгарские сплит-приседания с гантелями', 'Глубокая проработка квадрицепсов и ягодиц, устранение дисбаланса сторон.'],
+            ['Румынская тяга с гантелями', 'Прицельное растяжение и гипертрофия задней поверхности бедра.'],
+            ['Разгибания ног сидя в тренажёре', 'Чистая изоляция четырёхглавой мышцы бедра (квадрицепса).'],
+            ['Сгибания ног лёжа в тренажёре', 'Изолированная нагрузка на бицепс бедра.'],
+            ['Ягодичный мост со штангой на скамье', 'Максимальная активация больших ягодичных мышц.'],
+            ['Выпады вперёд с гантелями в движении', 'Комплексное развитие ног, координации и силовой выносливости.'],
+            ['Гакк-приседания в тренажёре', 'Акцент на внешнюю и нижнюю часть квадрицепсов с поддержкой спины.'],
+            ['Подъёмы на носки стоя в тренажёре', 'Силовая проработка икроножных мышц с полной амплитудой.'],
+            ['Подъёмы на носки сидя', 'Прицельная нагрузка на камбаловидную мышцу голени.'],
+            ['Прыжки на тумбу (Box Jumps)', 'Развитие взрывной прыгучести и реактивной мощности ног.'],
+            ['Приседания Плие с гантелью', 'Акцент на приводящие мышцы бедра и ягодицы.'],
+            ['Сгибания ног сидя в тренажёре', 'Усиленное растяжение бицепса бедра в стартовой позиции.'],
+            ['Зашагивания на высокую платформу с гантелями', 'Функциональная сила ягодиц и передней поверхности бедра.'],
+            ['Сведение ног в тренажёре сидя', 'Изоляция приводящих мышц внутренней поверхности бедра.'],
+            ['Разведение ног в тренажёре сидя', 'Проработка средней и малой ягодичных мышц.'],
+            ['Фронтальные приседания со штангой на груди', 'Вертикальный корпус с максимальным акцентом на квадрицепсы.'],
+            ['Выпрыгивания из полуприседа', 'Плиометрика для скорости, стартового рывка и высоты прыжка.'],
+            ['Скандинавские сгибания ног (Nordic Curl)', 'Эксцентрическая проработка и защита задней поверхности бедра от травм.']
+        ],
+        shoulders: [
+            ['Армейский жим штанги стоя', 'Главное базовое упражнение для передних и средних пучков дельтовидных мышц.'],
+            ['Махи гантелями в стороны стоя', 'Ключевое упражнение для визуальной ширины плеч (средняя дельта).'],
+            ['Жим гантелей сидя на скамье (80°)', 'Мощный рост объёма плеч в комфортной для суставов траектории.'],
+            ['Разведения гантелей в наклоне (задняя дельта)', 'Прицельная проработка отстающей задней головки дельт.'],
+            ['Обратные разведения в тренажёре Бабочка', 'Изоляция задних дельт без инерции и читинга корпусом.'],
+            ['Протяжка штанги к подбородку средним хватом', 'Совместная проработка средних дельт и трапеций.'],
+            ['Махи в стороны в кроссовере одной рукой', 'Постоянное сопротивление троса по всей амплитуде движения.'],
+            ['Жим Арнольда с гантелями сидя', 'Вращательная траектория для последовательного включения всех пучков дельт.'],
+            ['Подъёмы гантелей перед собой попеременно', 'Изолированная нагрузка на передний пучок дельт.'],
+            ['Жим в тренажёре Смита сидя перед собой', 'Фиксированная траектория для работы с тяжёлыми рабочими весами.'],
+            ['Махи гантелями в стороны сидя', 'Исключает помощь ногами и спиной — строгая техника.'],
+            ['Тяга каната к лицу с разведением в стороны', 'Укрепление задних дельт и ротаторов плеча.'],
+            ['Подъёмы блина перед собой с поворотом', 'Пампинг и выносливость передних дельт.'],
+            ['Махи в стороны лёжа боком на наклонной скамье', 'Пиковая нагрузка на среднюю дельту в нижней фазе.'],
+            ['Отжимания в стойке у стены (или уголком)', 'Силовая нагрузка на плечи с собственным весом.'],
+            ['Жим гири одной рукой стоя', 'Развитие стабильности плечевого пояса и мышц кора.'],
+            ['Тяга гантелей в наклоне с разведёнными локтями', 'Базовое движение для заднего пучка дельтовидных мышц.'],
+            ['L-разведения гантелей для ротаторов плеча', 'Обязательная профилактика травм перед тяжёлым жимом лёжа.'],
+            ['Махи в кроссовере в наклоне на заднюю дельту', 'Постоянное натяжение заднего пучка без мёртвых точек.'],
+            ['Жим Брэдфорда со штангой', 'Непрерывная нагрузка на дельты без полного выпрямления локтей.']
+        ],
+        arms: [
+            ['Подъём штанги на бицепс стоя (прямой гриф)', 'Главное базовое упражнение для массы двуглавой мышцы плеча.'],
+            ['Французский жим лёжа с EZ-грифом', 'Мощное растяжение и нагрузка на длинную головку трицепса.'],
+            ['Подъём гантелей на бицепс «Молотки»', 'Развитие брахиалиса и предплечий для визуальной толщины руки.'],
+            ['Разгибания рук на верхнем блоке с канатом', 'Изолированная проработка латеральной и медиальной головок трицепса.'],
+            ['Жим штанги лёжа узким хватом', 'Базовое силовое упражнение для трицепсов и внутренней части груди.'],
+            ['Подъём на бицепс на скамье Скотта', 'Строгая изоляция нижней части бицепса без раскачки.'],
+            ['Отжимания на брусьях с вертикальным корпусом', 'Максимальный акцент на трицепс с собственным или дополнительным весом.'],
+            ['Попеременный подъём гантелей с супинацией', 'Полное сокращение бицепса за счёт разворота кисти наружу.'],
+            ['Разгибание руки с гантелью из-за головы', 'Прицельная работа длинной головки трицепса.'],
+            ['Подъём EZ-грифа на бицепс обратным хватом', 'Укрепление предплечий, хвата и брахиалиса.'],
+            ['Концентрированный подъём гантели на бицепс сидя', 'Пиковое сокращение бицепса.'],
+            ['Разгибания рук на блоке прямой рукоятью', 'Работа с большими рабочими весами на трицепс.'],
+            ['Подъём гантелей на бицепс сидя на наклонной скамье', 'Максимальное предварительное растяжение длинной головки бицепса.'],
+            ['Обратные отжимания от скамьи', 'Добивка трицепсов в многоповторном режиме.'],
+            ['Сгибания рук в кроссовере с нижнего блока', 'Постоянное сопротивление в верхней точке амплитуды.'],
+            ['Разгибание руки в наклоне с гантелью (Кикбэк)', 'Финальная изоляция задней поверхности руки.'],
+            ['Сгибания запястий со штангой сидя', 'Укрепление сгибателей предплечья и силы хвата.'],
+            ['Разгибания запястий со штангой обратным хватом', 'Развитие внешней стороны предплечий.'],
+            ['Подтягивания узким обратным хватом', 'Мощное многосуставное движение для бицепсов.'],
+            ['Французский жим с гантелями лёжа', 'Независимая проработка каждого трицепса.']
+        ],
+        core: [
+            ['Подъём ног в висе на турнике к перекладине', 'Силовое упражнение для всего пресса и подвздошно-поясничных мышц.'],
+            ['Скручивания на верхнем блоке («Молитва»)', 'Проработка кубиков пресса с прогрессирующим весом.'],
+            ['Планка классическая на предплечьях', 'Изометрическое укрепление поперечной мышцы живота и стабилизаторов.'],
+            ['Ролик для пресса с колен или стоя', 'Экстремальная нагрузка на всю переднюю стенку кора.'],
+            ['Подъём коленей в упоре на брусьях', 'Контролируемая работа нижнего отдела прямой мышцы живота.'],
+            ['Русские скручивания с блином или гантелью', 'Развитие косых мышц живота и ротационной стабильности.'],
+            ['Скручивания на римском стуле', 'Классическая проработка верхней и средней части пресса.'],
+            ['Боковая планка с удержанием', 'Укрепление квадратной мышцы поясницы и косых мышц.'],
+            ['Уголок в висе на турнике или брусьях (L-sit)', 'Статическая сила кора, необходимая для переднего виса.'],
+            ['«Велосипед» лёжа на полу', 'Динамическое включение прямых и косых мышц живота.'],
+            ['Обратные скручивания лёжа на скамье', 'Акцент на нижнюю часть прямой мышцы без нагрузки на шею.'],
+            ['Удержание положения «Лодочка» (Hollow Body)', 'Гимнастическая база для жёсткости корпуса.'],
+            ['Дровосек в кроссовере сверху вниз', 'Взрывная ротационная сила кора.'],
+            ['Вакуум в животе стоя или на четвереньках', 'Тренировка глубокой поперечной мышцы для узкой талии.'],
+            ['Подъём корпуса с касанием носков (V-ups)', 'Складные скручивания для координации и выносливости пресса.'],
+            ['Прогулка фермера с тяжёлой гантелью в одной руке', 'Анти-боковой наклон: мощная стабилизация всего кора.'],
+            ['Жим Паллофа в кроссовере (анти-ротация)', 'Укрепление глубоких мышц-стабилизаторов позвоночника.'],
+            ['Касания плеч в упоре лёжа', 'Контроль таза и статическая выносливость пресса.'],
+            ['Подъём прямых ног лёжа на полу', 'Базовое упражнение для низа пресса.'],
+            ['Боковые наклоны в гиперэкстензии', 'Укрепление боковых мышц кора.']
+        ]
+    };
+
+    const allExercises = [];
+    for (let cat in realExercisesDB) {
+        const accent = catAccentColors[cat] || '#4f46e5';
+        realExercisesDB[cat].forEach((item, idx) => {
+            const name = item[0];
+            const desc = item[1];
+            const pattern = detectPattern(name, cat);
+            const steps = buildExerciseSteps(name, catLabels[cat], desc, pattern, accent, idx);
+            allExercises.push({
+                id: `${cat}_${idx}`,
+                category: cat,
+                catLabel: catLabels[cat],
+                name,
+                desc,
+                svg: buildExercisePhaseSVG(pattern, 1, accent, idx),
+                steps,
+                sets: idx % 3 === 0 ? '4 подхода' : '3 подхода',
+                reps: idx % 3 === 0 ? '6–10 повт.' : '10–15 повт.',
+                rest: idx % 3 === 0 ? '2–3 мин' : '90 сек'
+            });
+        });
+    }
+
+    function openExerciseModal(exId) {
+        const ex = allExercises.find(x => x.id === exId);
+        if (!ex) return;
+
+        document.getElementById('ex-modal-tag').textContent = ex.catLabel;
+        document.getElementById('ex-modal-title').textContent = ex.name;
+        document.getElementById('ex-modal-steps').innerHTML = ex.steps.map(st => `
+            <div class="ex-step-box">
+                <span class="ex-step-num">${st.num}</span>
+                <div class="ex-step-svg">${st.svg}</div>
+                <div class="ex-step-title">${st.title}</div>
+                <div class="ex-step-text">${st.text}</div>
+            </div>
+        `).join('');
+        document.getElementById('ex-modal-summary').innerHTML = `
+            <b>Рекомендуемый объём:</b> ${ex.sets} × ${ex.reps} • <b>Отдых между подходами:</b> ${ex.rest}
+        `;
+
+        document.getElementById('ex-step-modal').classList.add('open');
+    }
+
+    function closeExerciseModal() {
+        document.getElementById('ex-step-modal').classList.remove('open');
+    }
+
+    function renderExercises(filterCat, searchQuery = '') {
+        const grid = document.getElementById('exercises-grid');
+        grid.innerHTML = '';
+        const q = searchQuery.trim().toLowerCase();
+
+        const filtered = allExercises.filter(ex => {
+            const matchCat = (filterCat === 'all' || ex.category === filterCat);
+            const matchSearch = !q || ex.name.toLowerCase().includes(q) || ex.desc.toLowerCase().includes(q) || ex.catLabel.toLowerCase().includes(q);
+            return matchCat && matchSearch;
+        });
+
+        if (filtered.length === 0) {
+            grid.innerHTML = '<p style="color:#475569; grid-column:1/-1; text-align:center; padding:30px;">Упражнения по вашему запросу не найдены. Попробуйте изменить запрос.</p>';
+            return;
+        }
+
+        filtered.forEach(ex => {
+            grid.innerHTML += `
+                <div class="exercise-card" onclick="openExerciseModal('${ex.id}')">
+                    <div class="exercise-img-wrap">
+                        ${ex.svg}
+                        <span class="step-badge-hint">3 этапа • Нажмите</span>
+                    </div>
+                    <div class="exercise-content">
+                        <div>
+                            <span class="exercise-tag">${ex.catLabel}</span>
+                            <h4>${ex.name}</h4>
+                            <p>${ex.desc}</p>
+                        </div>
+                        <div class="exercise-meta">
+                            <span>📊 ${ex.sets} × ${ex.reps}</span>
+                            <span>⏱️ Отдых: ${ex.rest}</span>
+                        </div>
+                    </div>
+                </div>
+            `;
+        });
+    }
+
+    function filterMuscleGroup(cat, btn) {
+        document.querySelectorAll('.muscle-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const query = document.getElementById('exercise-search').value;
+        renderExercises(cat, query);
+    }
+
+    function filterExercises() {
+        const query = document.getElementById('exercise-search').value;
+        const activeBtn = document.querySelector('.muscle-btn.active');
+        const activeCat = activeBtn ? activeBtn.getAttribute('data-cat') : 'all';
+        renderExercises(activeCat, query);
+    }
+
+    function generateProgram() {
+        const days = document.getElementById('train-days').value;
+        const place = document.getElementById('train-place').value;
+        const focus = document.getElementById('train-focus').value;
+
+        let blocks = [];
+
+        if (place === 'street') {
+            if (days === '4') {
+                blocks = [
+                    {
+                        title: 'День 1 — Тяговая сила и база на турнике',
+                        items: [
+                            ['Подтягивания широким и средним хватом с весом', '4 × 6–8', '2.5 мин'],
+                            ['Подводящие к переднему вису (тук / одна нога)', '4 × 12 сек', '2 мин'],
+                            ['Австралийские подтягивания на низкой перекладине', '3 × 15', '90 сек'],
+                            ['Подъём прямых ног к перекладине', '4 × 12', '90 сек']
+                        ]
+                    },
+                    {
+                        title: 'День 2 — Жимовая мощь (Брусья и отжимания)',
+                        items: [
+                            [focus === 'strength_bench' ? 'Отжимания на брусьях с тяжёлым доп. весом' : 'Отжимания на брусьях с акцентом на грудь', '4 × 6–8', '2.5 мин'],
+                            ['Отжимания уголком (ноги на перекладине/брусьях)', '4 × 10', '2 мин'],
+                            ['Алмазные отжимания от брусьев/пола', '3 × 15', '90 сек'],
+                            ['Уголок в упоре на брусьях (L-sit)', '4 × 20 сек', '90 сек']
+                        ]
+                    },
+                    {
+                        title: 'День 3 — Ноги, плиометрика и взрывная сила',
+                        items: [
+                            ['Болгарские сплит-приседания на площадке', '4 × 12 на ногу', '2 мин'],
+                            ['Выпрыгивания из полуприседа на максимальную высоту', '4 × 10', '2 мин'],
+                            ['Выпады в движении (шаги)', '3 × 24 шага', '90 сек'],
+                            ['Планка + боковая планка', '3 × 60 сек', '60 сек']
+                        ]
+                    },
+                    {
+                        title: 'День 4 — Объёмный верх, статика и выносливость',
+                        items: [
+                            [focus === 'strength_bench' ? 'Взрывные отжимания на брусьях + отжимания с широким упором' : 'Выходы силой или взрывные подтягивания', '4 × 8–10', '2 мин'],
+                            ['Удержание закрытого переднего виса / негативы', '4 × 8–10 сек', '2 мин'],
+                            ['Подтягивания узким обратным хватом на бицепс', '3 × 10', '90 сек'],
+                            ['Скручивания на пресс в висе («дворники»)', '3 × 10', '60 сек']
+                        ]
+                    }
+                ];
+            } else if (days === '5') {
+                blocks = [
+                    {
+                        title: 'День 1 — Тяжёлые брусья и грудь',
+                        items: [
+                            ['Отжимания на брусьях с доп. весом', '4 × 6–8', '2.5 мин'],
+                            ['Широкие отжимания с ногами на возвышении', '4 × 15', '90 сек'],
+                            ['Отжимания на брусьях с вертикальным корпусом (трицепс)', '3 × 12', '90 сек']
+                        ]
+                    },
+                    {
+                        title: 'День 2 — Ширина спины и подтягивания',
+                        items: [
+                            ['Подтягивания широким хватом к груди', '4 × 8', '2 мин'],
+                            ['Подтягивания параллельным / узким хватом', '4 × 8', '2 мин'],
+                            ['Австралийские подтягивания на заднюю дельту', '3 × 15', '60 сек']
+                        ]
+                    },
+                    {
+                        title: 'День 3 — Ноги и прыжковая мощность',
+                        items: [
+                            ['Пистолетики с опорой или болгарские приседания', '4 × 10 на ногу', '2 мин'],
+                            ['Прыжки в длину / выпрыгивания вверх', '4 × 8', '2 мин'],
+                            ['Подъёмы на носки на одной ноге на ступеньке', '4 × 15', '60 сек']
+                        ]
+                    },
+                    {
+                        title: 'День 4 — Плечи, руки и статика',
+                        items: [
+                            ['Отжимания уголком на дельты', '4 × 10', '2 мин'],
+                            ['Подводящие к переднему вису + L-sit', '4 × 12 сек', '2 мин'],
+                            ['Подтягивания на бицепс + французские отжимания от перекладины', '3 × 12', '90 сек']
+                        ]
+                    },
+                    {
+                        title: 'День 5 — Круговой воркаут и кардио-кондиции',
+                        items: [
+                            ['Лесенка подтягивания + брусья (от 1 до 8 и обратно)', '1 круг', 'по самочувствию'],
+                            ['Подъёмы ног к перекладине', '4 × 12', '60 сек'],
+                            ['Бег трусцой или бой с тенью', '20 минут', '—']
+                        ]
+                    }
+                ];
+            } else {
+                blocks = [
+                    {
+                        title: 'День 1 — Тяговая сила и статика (Турники)',
+                        items: [
+                            ['Выходы силой или подтягивания с доп. весом', '4 × 5–8', '2.5 мин'],
+                            ['Подводящие к переднему вису (вис согнувшись / одна нога)', '4 × 10–15 сек', '2 мин'],
+                            ['Австралийские подтягивания широким хватом', '3 × 15', '90 сек'],
+                            ['Подъём прямых ног к перекладине', '4 × 12', '90 сек']
+                        ]
+                    },
+                    {
+                        title: 'День 2 — Жимовая мощь и плечи (Брусья и упор)',
+                        items: [
+                            ['Отжимания на брусьях с весом (наклон вперёд)', '4 × 8–10', '2.5 мин'],
+                            ['Отжимания уголком на плечи (ноги на возвышении)', '4 × 10', '2 мин'],
+                            ['Алмазные отжимания на трицепс', '3 × 15', '90 сек'],
+                            ['Уголок в упоре на брусьях (L-sit)', '4 × 15–20 сек', '90 сек']
+                        ]
+                    },
+                    {
+                        title: 'День 3 — Ноги, взрывная сила и кор',
+                        items: [
+                            ['Болгарские сплит-приседания на площадке', '4 × 12 на ногу', '2 мин'],
+                            ['Выпрыгивания из полуприседа на максимальную высоту', '4 × 10', '2 мин'],
+                            ['Выпады в движении (шаги)', '3 × 24 шага', '90 сек'],
+                            ['Планка на предплечьях + боковая планка', '3 × 60 сек', '60 сек']
+                        ]
+                    }
+                ];
+            }
+        } else if (place === 'home') {
+            if (days === '4') {
+                blocks = [
+                    {
+                        title: 'День 1 — Верх А (Жим и плечи)',
+                        items: [
+                            ['Отжимания с отягощением (рюкзак) или жим гантелей на полу', '4 × 10–12', '2 мин'],
+                            ['Отжимания с ногами на возвышении (верх груди)', '4 × 12', '90 сек'],
+                            ['Махи гантелями в стороны стоя', '4 × 15', '60 сек'],
+                            ['Французский жим с гантелью из-за головы', '3 × 12', '60 сек']
+                        ]
+                    },
+                    {
+                        title: 'День 2 — Низ А (Квадрицепс и ягодицы)',
+                        items: [
+                            ['Болгарские сплит-приседания с гантелями', '4 × 12 на ногу', '2 мин'],
+                            ['Приседания Плие с гантелью', '4 × 15', '90 сек'],
+                            ['Подъёмы на носки стоя с гантелью', '4 × 20', '60 сек'],
+                            ['Скручивания + планка', '3 × 45 сек', '60 сек']
+                        ]
+                    },
+                    {
+                        title: 'День 3 — Верх Б (Спина, задняя дельта и руки)',
+                        items: [
+                            ['Тяга гантели одной рукой в упоре', '4 × 12 на руку', '90 сек'],
+                            ['Разведения гантелей в наклоне (задняя дельта)', '4 × 15', '60 сек'],
+                            ['Подъём гантелей на бицепс «Молотки»', '3 × 12', '60 сек'],
+                            ['Алмазные отжимания от пола', '3 × 15', '60 сек']
+                        ]
+                    },
+                    {
+                        title: 'День 4 — Низ Б (Задняя поверхность бедра и кор)',
+                        items: [
+                            ['Румынская тяга с гантелями', '4 × 12', '2 мин'],
+                            ['Ягодичный мост на полу с отягощением', '4 × 15', '90 сек'],
+                            ['Выпрыгивания из полуприседа', '3 × 12', '90 сек'],
+                            ['Удержание «Лодочка» + вакуум', '3 × 40 сек', '60 сек']
+                        ]
+                    }
+                ];
+            } else if (days === '5') {
+                blocks = [
+                    {
+                        title: 'День 1 — Грудь и трицепс дома',
+                        items: [
+                            ['Отжимания с широким упором и паузой внизу', '4 × 15', '90 сек'],
+                            ['Отжимания с ногами на диване', '4 × 12', '90 сек'],
+                            ['Алмазные отжимания + разгибания с гантелью', '3 × 15', '60 сек']
+                        ]
+                    },
+                    {
+                        title: 'День 2 — Спина и бицепс дома',
+                        items: [
+                            ['Тяга гантелей в наклоне к поясу', '4 × 12', '90 сек'],
+                            ['Пуловер с гантелью на полу', '3 × 15', '60 сек'],
+                            ['Подъём гантелей с супинацией + «Молотки»', '4 × 12', '60 сек']
+                        ]
+                    },
+                    {
+                        title: 'День 3 — Ноги и ягодицы',
+                        items: [
+                            ['Болгарские сплит-приседания с гантелями', '4 × 12 на ногу', '2 мин'],
+                            ['Румынская тяга с гантелями', '4 × 12', '2 мин'],
+                            ['Выпрыгивания + подъёмы на носки', '3 × 15', '60 сек']
+                        ]
+                    },
+                    {
+                        title: 'День 4 — Плечи и трапеции',
+                        items: [
+                            ['Жим гантелей стоя / сидя', '4 × 12', '90 сек'],
+                            ['Махи в стороны + махи в наклоне суперсетом', '4 × 15', '60 сек'],
+                            ['Шраги с гантелями с паузой вверху', '4 × 15', '60 сек']
+                        ]
+                    },
+                    {
+                        title: 'День 5 — Кор, кардио и мобильность',
+                        items: [
+                            ['Скручивания + обратные скручивания + велосипед', '4 круга × 15', '60 сек'],
+                            ['Планка + касания плеч', '3 × 45 сек', '60 сек'],
+                            ['Бой с тенью / скакалка', '20 минут', '—']
+                        ]
+                    }
+                ];
+            } else {
+                blocks = [
+                    {
+                        title: 'День 1 — Верх тела (Грудь, спина, плечи)',
+                        items: [
+                            ['Отжимания с рюкзаком / весом (широкий хват)', '4 × 12–15', '2 мин'],
+                            ['Тяга гантелей/рюкзака в наклоне к поясу', '4 × 12', '90 сек'],
+                            ['Жим гантелей стоя или отжимания уголком', '3 × 12', '90 сек'],
+                            ['Сгибания на бицепс + разгибания на трицепс суперсетом', '3 × 15', '60 сек']
+                        ]
+                    },
+                    {
+                        title: 'День 2 — Ноги, ягодицы и кор',
+                        items: [
+                            ['Болгарские сплит-приседания с гантелями', '4 × 12 на ногу', '2 мин'],
+                            ['Румынская тяга с гантелями на заднюю поверхность бедра', '4 × 12', '2 мин'],
+                            ['Ягодичный мост на полу с весом', '3 × 15', '90 сек'],
+                            ['Скручивания + «Лодочка» на пресс', '4 × 15', '60 сек']
+                        ]
+                    },
+                    {
+                        title: 'День 3 — Круговая функциональная тренировка',
+                        items: [
+                            ['Отжимания с ногами на диване', '4 × 12', '90 сек'],
+                            ['Выпады назад с гантелями', '4 × 12 на ногу', '90 сек'],
+                            ['Махи гантелями в стороны на среднюю дельту', '4 × 15', '60 сек'],
+                            ['Планка + касания плеч в упоре лёжа', '3 × 45 сек', '60 сек']
+                        ]
+                    }
+                ];
+            }
+        } else if (days === '4') {
+            blocks = [
+                {
+                    title: 'День 1 — Верх А (Силовой акцент)',
+                    items: [
+                        [focus === 'strength_bench' ? 'Жим штанги лёжа (тяжёлый рабочий вес)' : 'Жим штанги лёжа классический', '4 × 5–6', '3 мин'],
+                        ['Тяга штанги в наклоне к поясу', '4 × 8', '2 мин'],
+                        ['Армейский жим штанги стоя', '3 × 8', '2 мин'],
+                        ['Подъём штанги на бицепс стоя', '3 × 10', '90 сек'],
+                        ['Французский жим лёжа с EZ-грифом', '3 × 10', '90 сек']
+                    ]
+                },
+                {
+                    title: 'День 2 — Низ А (Становая тяга и квадрицепс)',
+                    items: [
+                        ['Становая тяга классическая (с поясом/лямками)', '4 × 5–6', '3 мин'],
+                        ['Жим ногами в тренажёре под 45°', '4 × 10–12', '2 мин'],
+                        ['Сгибания ног лёжа в тренажёре', '3 × 12', '90 сек'],
+                        ['Подъёмы на носки стоя в тренажёре', '4 × 15', '60 сек'],
+                        ['Скручивания на верхнем блоке («Молитва»)', '3 × 15', '60 сек']
+                    ]
+                },
+                {
+                    title: 'День 3 — Верх Б (Объёмный жим и ширина спины)',
+                    items: [
+                        [focus === 'strength_bench' ? 'Жим штанги лёжа (средний вес, взрывной съём)' : 'Жим гантелей на наклонной скамье (30°)', '4 × 8–10', '2.5 мин'],
+                        ['Подтягивания широким хватом к груди', '4 × 8–10', '2 мин'],
+                        ['Махи гантелями в стороны стоя', '4 × 15', '60 сек'],
+                        ['Тяга каната к лицу (задняя дельта)', '3 × 15', '60 сек'],
+                        ['Подъём гантелей «Молотки»', '3 × 12', '90 сек']
+                    ]
+                },
+                {
+                    title: 'День 4 — Низ Б (Гипертрофия и взрывная сила)',
+                    items: [
+                        ['Болгарские сплит-приседания с гантелями', '4 × 10 на ногу', '2 мин'],
+                        ['Румынская тяга с гантелями', '4 × 10', '2 мин'],
+                        ['Разгибания ног сидя в тренажёре', '3 × 15', '90 сек'],
+                        ['Прыжки на тумбу (плиометрика)', '3 × 8', '90 сек'],
+                        ['Подъём ног в висе на турнике', '4 × 12', '60 сек']
+                    ]
+                }
+            ];
+        } else if (days === '5') {
+            blocks = [
+                {
+                    title: 'День 1 — Грудь и трицепс',
+                    items: [
+                        ['Жим штанги лёжа на горизонтальной скамье', '4 × 6', '3 мин'],
+                        ['Жим гантелей на наклонной скамье (30°)', '4 × 10', '2 мин'],
+                        ['Сведение рук в кроссовере сверху вниз', '3 × 15', '90 сек'],
+                        ['Жим штанги узким хватом', '3 × 8', '2 мин'],
+                        ['Разгибания рук на блоке с канатом', '3 × 12', '60 сек']
+                    ]
+                },
+                {
+                    title: 'День 2 — Спина и бицепс',
+                    items: [
+                        ['Становая тяга классическая', '4 × 5', '3 мин'],
+                        ['Подтягивания широким хватом', '4 × 8', '2 мин'],
+                        ['Тяга горизонтального блока к поясу', '3 × 12', '90 сек'],
+                        ['Подъём штанги на бицепс стоя', '4 × 10', '90 сек'],
+                        ['Молотки с гантелями', '3 × 12', '60 сек']
+                    ]
+                },
+                {
+                    title: 'День 3 — Ноги и пресс',
+                    items: [
+                        ['Жим ногами в тренажёре под 45°', '4 × 10', '2.5 мин'],
+                        ['Румынская тяга со штангой', '4 × 10', '2 мин'],
+                        ['Разгибания и сгибания ног суперсетом', '3 × 15', '90 сек'],
+                        ['Подъёмы на носки стоя', '4 × 15', '60 сек'],
+                        ['Ролик для пресса', '3 × 12', '60 сек']
+                    ]
+                },
+                {
+                    title: 'День 4 — Плечи и верх груди',
+                    items: [
+                        ['Армейский жим штанги стоя', '4 × 8', '2.5 мин'],
+                        ['Махи гантелями в стороны', '4 × 15', '60 сек'],
+                        ['Обратные разведения в Бабочке', '4 × 15', '60 сек'],
+                        [focus === 'strength_bench' ? 'Жим штанги лёжа (скоростной/объёмный)' : 'Жим в тренажёре Хаммер на верх груди', '3 × 10', '2 мин']
+                    ]
+                },
+                {
+                    title: 'День 5 — Руки, воркаут и кардио',
+                    items: [
+                        ['Подъём на бицепс на скамье Скотта', '4 × 10', '90 сек'],
+                        ['Отжимания на брусьях с весом', '4 × 10', '2 мин'],
+                        ['Подводящие к переднему вису на турнике', '4 × 10 сек', '90 сек'],
+                        ['Ходьба на дорожке в гору / эллипс', '20 минут', '—']
+                    ]
+                }
+            ];
+        } else {
+            blocks = [
+                {
+                    title: 'День 1 — Фулбади А (Силовой жим и квадрицепс)',
+                    items: [
+                        ['Жим штанги лёжа', '4 × 6', '3 мин'],
+                        ['Жим ногами в тренажёре под 45°', '4 × 10', '2 мин'],
+                        ['Тяга верхнего блока широким хватом', '4 × 10', '90 сек'],
+                        ['Махи гантелями в стороны', '3 × 15', '60 сек'],
+                        ['Подъём штанги на бицепс', '3 × 12', '90 сек']
+                    ]
+                },
+                {
+                    title: 'День 2 — Фулбади Б (Становая тяга и верх груди)',
+                    items: [
+                        ['Становая тяга классическая', '4 × 5–6', '3 мин'],
+                        ['Жим гантелей на наклонной скамье', '4 × 10', '2 мин'],
+                        ['Подтягивания средним хватом', '4 × 8', '2 мин'],
+                        ['Французский жим с EZ-грифом', '3 × 12', '90 сек'],
+                        ['Планка на предплечьях', '3 × 60 сек', '60 сек']
+                    ]
+                },
+                {
+                    title: 'День 3 — Фулбади В (Плечи, задняя цепь и руки)',
+                    items: [
+                        [focus === 'strength_bench' ? 'Жим штанги лёжа (средний вес)' : 'Армейский жим стоя', '4 × 8', '2.5 мин'],
+                        ['Болгарские сплит-приседания', '3 × 10 на ногу', '2 мин'],
+                        ['Тяга гантели одной рукой к поясу', '3 × 12', '90 сек'],
+                        ['Сведение в Бабочке + Обратная Бабочка', '3 × 15', '60 сек'],
+                        ['Подъём ног в висе на турнике', '3 × 12', '60 сек']
+                    ]
+                }
+            ];
+        }
+
+        const placeNames = { gym: 'Тренажёрный зал', street: 'Уличная площадка', home: 'Домашние тренировки' };
+        let html = `<div class="results-box"><h4>📋 Готовый тренировочный план: ${placeNames[place]} (${days} дня/нед.):</h4>`;
+        blocks.forEach(day => {
+            html += `<div class="workout-day-card"><h5>${day.title}</h5><div class="table-wrap"><table class="data-table"><thead><tr><th>Упражнение</th><th>Подходы × Повторы</th><th>Отдых</th></tr></thead><tbody>`;
+            day.items.forEach(row => {
+                html += `<tr><td><b>${row[0]}</b></td><td>${row[1]}</td><td>${row[2]}</td></tr>`;
+            });
+            html += `</tbody></table></div></div>`;
+        });
+        html += `<p style="font-size:0.88rem; color:#14532d; margin-top:8px;">💡 <b>Правило прогрессии:</b> Когда вы уверенно выполняете верхнюю границу повторений во всех рабочих подходах с запасом 1–2 повторения, добавляйте +2.5 кг на штангу или усложняйте рычаг на следующей тренировке.</p></div>`;
+
+        document.getElementById('program-output').innerHTML = html;
+    }
+
+    function checkStrength() {
+        const bw = parseFloat(document.getElementById('calc-body-weight').value) || 80;
+        const ex = document.getElementById('calc-exercise').value;
+        const lw = parseFloat(document.getElementById('calc-lift-weight').value) || 60;
+        const reps = Math.max(1, Math.min(30, parseInt(document.getElementById('calc-reps').value) || 1));
+
+        let oneRM = lw;
+        if (reps > 1) {
+            const brzycki = lw * (36 / (37 - reps));
+            const epley = lw * (1 + reps / 30);
+            oneRM = (brzycki + epley) / 2;
+        }
+        const ratio = oneRM / bw;
+
+        let level = 'Новичок';
+        if (ex === 'bench') {
+            if (ratio >= 1.5) level = 'Элита / КМС+';
+            else if (ratio >= 1.2) level = 'Продвинутый атлет';
+            else if (ratio >= 0.9) level = 'Уверенный любитель';
+        } else if (ex === 'deadlift' || ex === 'squat') {
+            if (ratio >= 2.2) level = 'Элита / КМС+';
+            else if (ratio >= 1.8) level = 'Продвинутый атлет';
+            else if (ratio >= 1.3) level = 'Уверенный любитель';
+        } else {
+            if (ratio >= 0.9) level = 'Продвинутый атлет';
+            else if (ratio >= 0.65) level = 'Уверенный любитель';
+        }
+
+        const w5x5 = Math.round((oneRM * 0.825) / 2.5) * 2.5;
+        document.getElementById('res-onerm').innerText = `${oneRM.toFixed(1)} кг`;
+        document.getElementById('res-formula-sub').innerText = reps === 1 ? 'Прямой рекорд (1 повт.)' : 'Среднее Бржицкий + Эпли';
+        document.getElementById('res-ratio').innerText = `${ratio.toFixed(2)}×`;
+        document.getElementById('res-level').innerText = level;
+        document.getElementById('res-5x5').innerText = `${w5x5} кг`;
+
+        const w50 = Math.max(20, Math.round((oneRM * 0.50) / 2.5) * 2.5);
+        const w65 = Math.max(20, Math.round((oneRM * 0.65) / 2.5) * 2.5);
+        const w75 = Math.max(20, Math.round((oneRM * 0.75) / 2.5) * 2.5);
+
+        document.getElementById('warmup-protocol').innerHTML = `
+            <b>🔥 Схема разминки перед рабочим подходом (${lw} кг):</b><br>
+            1) Пустой гриф (20 кг) × 12 повт. → 2) <b>${w50} кг</b> × 6 повт. → 3) <b>${w65} кг</b> × 3 повт. → 4) <b>${w75} кг</b> × 1–2 повт. (активация ЦНС без утомления) → Рабочие подходы!
+        `;
+
+        const zones = [
+            { pct: 95, reps: '1–2', name: 'Пиковая проходка / Нервно-мышечный максимум' },
+            { pct: 90, reps: '3–4', name: 'Максимальная сила' },
+            { pct: 85, reps: '5–6', name: 'Силовая гипертрофия (базовый рабочий вес)' },
+            { pct: 80, reps: '7–8', name: 'Классический набор мышечной массы' },
+            { pct: 75, reps: '9–11', name: 'Объёмная гипертрофия' },
+            { pct: 65, reps: '12–15', name: 'Пампинг и силовая выносливость' },
+            { pct: 50, reps: '15+', name: 'Разминочный подход / Скоростная техника' }
+        ];
+
+        const tbody = document.getElementById('rm-table-body');
+        tbody.innerHTML = '';
+        zones.forEach(z => {
+            const w = Math.round((oneRM * (z.pct / 100)) / 2.5) * 2.5;
+            tbody.innerHTML += `
+                <tr>
+                    <td><strong>${z.pct}%</strong></td>
+                    <td><strong style="color:#14532d;">${w} кг</strong></td>
+                    <td>${z.reps}</td>
+                    <td>${z.name}</td>
+                </tr>
+            `;
+        });
+
+        document.getElementById('strength-result').style.display = 'block';
+    }
+
+    function getLogs() {
+        try {
+            return JSON.parse(localStorage.getItem(LOGS_STORAGE_KEY) || '[]');
+        } catch (e) {
+            return [];
+        }
+    }
+
+    function saveLogs(logs) {
+        try {
+            localStorage.setItem(LOGS_STORAGE_KEY, JSON.stringify(logs));
+        } catch (e) {}
+    }
+
+    function addLogEntry() {
+        const w = parseFloat(document.getElementById('log-weight').value);
+        const waist = parseFloat(document.getElementById('log-waist').value);
+        const chest = parseFloat(document.getElementById('log-chest').value);
+        const note = document.getElementById('log-note').value.trim();
+        if (!w || isNaN(w)) return;
+
+        const logs = getLogs();
+        const date = new Date().toLocaleDateString('ru-RU');
+        logs.unshift({
+            id: Date.now(),
+            date,
+            w: w.toFixed(1),
+            waist: isNaN(waist) ? '—' : waist.toFixed(1),
+            chest: isNaN(chest) ? '—' : chest.toFixed(1),
+            note
+        });
+        saveLogs(logs);
+        document.getElementById('log-note').value = '';
+        renderLogs();
+    }
+
+    function deleteLog(id) {
+        saveLogs(getLogs().filter(item => item.id !== id));
+        renderLogs();
+    }
+
+    function exportLogsJSON() {
+        const logs = getLogs();
+        const blob = new Blob([JSON.stringify(logs, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `madeinheartFIT_logs_${new Date().toISOString().slice(0, 10)}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+    }
+
+    function importLogsJSON(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            try {
+                const imported = JSON.parse(e.target.result);
+                if (Array.isArray(imported)) {
+                    saveLogs(imported);
+                    renderLogs();
+                    alert('Замеры успешно импортированы!');
+                } else {
+                    alert('Неверный формат файла.');
+                }
+            } catch (err) {
+                alert('Ошибка при чтении JSON-файла.');
+            }
+            event.target.value = '';
+        };
+        reader.readAsText(file);
+    }
+
+    function renderProgressChart(logs) {
+        const chartBox = document.getElementById('progress-chart-box');
+        const chartSvg = document.getElementById('progress-chart-svg');
+
+        const chronological = [...logs].reverse().filter(item => !isNaN(parseFloat(item.w)));
+        if (chronological.length < 2) {
+            chartBox.style.display = 'none';
+            return;
+        }
+
+        chartBox.style.display = 'block';
+        const width = 760;
+        const height = 220;
+        const padLeft = 48;
+        const padRight = 48;
+        const padTop = 24;
+        const padBottom = 36;
+        const plotW = width - padLeft - padRight;
+        const plotH = height - padTop - padBottom;
+
+        const weights = chronological.map(d => parseFloat(d.w));
+        const minW = Math.min(...weights) - 1;
+        const maxW = Math.max(...weights) + 1;
+        const rangeW = Math.max(1, maxW - minW);
+
+        const waists = chronological.map(d => parseFloat(d.waist)).filter(v => !isNaN(v));
+        const hasWaist = waists.length >= 2;
+        const minWaist = hasWaist ? Math.min(...waists) - 1 : 60;
+        const maxWaist = hasWaist ? Math.max(...waists) + 1 : 100;
+        const rangeWaist = Math.max(1, maxWaist - minWaist);
+
+        let weightPoints = [];
+        let waistPoints = [];
+        let labelsSvg = '';
+        let dotsSvg = '';
+
+        chronological.forEach((d, idx) => {
+            const x = padLeft + (idx / (chronological.length - 1)) * plotW;
+            const wVal = parseFloat(d.w);
+            const yW = padTop + plotH - ((wVal - minW) / rangeW) * plotH;
+            weightPoints.push(`${x.toFixed(1)},${yW.toFixed(1)}`);
+
+            dotsSvg += `<circle cx="${x.toFixed(1)}" cy="${yW.toFixed(1)}" r="4.5" fill="#4f46e5"/>`;
+            dotsSvg += `<text x="${x.toFixed(1)}" y="${(yW - 9).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="700" fill="#1e1b4b">${wVal}кг</text>`;
+
+            const waistVal = parseFloat(d.waist);
+            if (hasWaist && !isNaN(waistVal)) {
+                const yWaist = padTop + plotH - ((waistVal - minWaist) / rangeWaist) * plotH;
+                waistPoints.push(`${x.toFixed(1)},${yWaist.toFixed(1)}`);
+                dotsSvg += `<circle cx="${x.toFixed(1)}" cy="${yWaist.toFixed(1)}" r="4" fill="#10b981"/>`;
+                dotsSvg += `<text x="${x.toFixed(1)}" y="${(yWaist + 16).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="700" fill="#065f46">${waistVal}см</text>`;
+            }
+
+            labelsSvg += `<text x="${x.toFixed(1)}" y="${height - 10}" text-anchor="middle" font-size="10" fill="#475569">${d.date}</text>`;
+        });
+
+        chartSvg.innerHTML = `
+            <svg width="100%" viewBox="0 0 ${width} ${height}" style="max-width:100%; height:auto;">
+                <line x1="${padLeft}" y1="${padTop}" x2="${padLeft}" y2="${padTop + plotH}" stroke="#cbd5e1" stroke-width="1.5"/>
+                <line x1="${padLeft}" y1="${padTop + plotH}" x2="${padLeft + plotW}" y2="${padTop + plotH}" stroke="#cbd5e1" stroke-width="1.5"/>
+                <polyline fill="none" stroke="#4f46e5" stroke-width="3" points="${weightPoints.join(' ')}"/>
+                ${hasWaist && waistPoints.length >= 2 ? `<polyline fill="none" stroke="#10b981" stroke-width="2.5" stroke-dasharray="5,4" points="${waistPoints.join(' ')}"/>` : ''}
+                ${dotsSvg}
+                ${labelsSvg}
+            </svg>
+            <div style="display:flex; gap:18px; font-size:0.8rem; margin-top:6px; color:#334155; font-weight:600;">
+                <span>🔵 Сплошная линия — Вес (кг)</span>
+                ${hasWaist ? '<span>🟢 Пунктир — Талия (см)</span>' : ''}
+            </div>
+        `;
+    }
+
+    function renderLogs() {
+        const list = document.getElementById('log-list');
+        const logs = getLogs();
+        renderProgressChart(logs);
+
+        list.innerHTML = '';
+        if (logs.length === 0) {
+            const emptyP = document.createElement('p');
+            emptyP.style.cssText = 'color:#475569; font-size:0.9rem; background:#fff; padding:14px; border-radius:10px; border:1px solid #cbd5e1;';
+            emptyP.textContent = 'Записей пока нет. Введите свой текущий вес, замеры и рабочие веса выше и нажмите «Сохранить замер в дневник».';
+            list.appendChild(emptyP);
+            return;
+        }
+
+        logs.forEach(item => {
+            const row = document.createElement('div');
+            row.className = 'log-item';
+
+            const infoDiv = document.createElement('div');
+            const strongDate = document.createElement('strong');
+            strongDate.textContent = `📅 ${item.date}`;
+            infoDiv.appendChild(strongDate);
+
+            infoDiv.appendChild(document.createTextNode(' — Вес: '));
+            const bW = document.createElement('b');
+            bW.textContent = `${item.w} кг`;
+            infoDiv.appendChild(bW);
+
+            infoDiv.appendChild(document.createTextNode(' | Талия: '));
+            const bWaist = document.createElement('b');
+            bWaist.textContent = `${item.waist} см`;
+            infoDiv.appendChild(bWaist);
+
+            infoDiv.appendChild(document.createTextNode(' | Грудь: '));
+            const bChest = document.createElement('b');
+            bChest.textContent = `${item.chest || '—'} см`;
+            infoDiv.appendChild(bChest);
+
+            if (item.note) {
+                const noteDiv = document.createElement('div');
+                noteDiv.style.cssText = 'color:#334155; font-size:0.84rem; margin-top:3px;';
+                noteDiv.textContent = `💪 ${item.note}`;
+                infoDiv.appendChild(noteDiv);
+            }
+
+            const delBtn = document.createElement('button');
+            delBtn.className = 'btn-del';
+            delBtn.textContent = 'Удалить';
+            delBtn.onclick = () => deleteLog(item.id);
+
+            row.appendChild(infoDiv);
+            row.appendChild(delBtn);
+            list.appendChild(row);
+        });
+    }
+
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') closeExerciseModal();
+    });
+
+    window.onload = function() {
+        loadProfileState();
+        updateVisualCards();
+        calculateBodyComposition();
+        calculateNutrition();
+        calculateMIHNutrition();
+        renderFoodCatalog();
+        updateSelectedFoodPreview();
+        renderFoodDiary();
+        renderExercises('all');
+        generateProgram();
+        checkStrength();
+        renderLogs();
+    };
+</script>
+
+</body>
+</html>
